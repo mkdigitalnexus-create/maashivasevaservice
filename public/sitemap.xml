@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Replace / with the verified production origin before public launch. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>/</loc><priority>1.0</priority></url>
+  <url><loc>/about</loc><priority>0.9</priority></url>
+  <url><loc>/our-work</loc><priority>0.9</priority></url>
+  <url><loc>/our-work/poor-needy-assistance</loc><priority>0.8</priority></url>
+  <url><loc>/our-work/dignified-last-rites</loc><priority>0.8</priority></url>
+  <url><loc>/our-work/education-child-welfare</loc><priority>0.8</priority></url>
+  <url><loc>/our-work/healthcare</loc><priority>0.8</priority></url>
+  <url><loc>/our-work/women-girl-child-welfare</loc><priority>0.8</priority></url>
+  <url><loc>/our-work/social-public-welfare</loc><priority>0.8</priority></url>
+  <url><loc>/our-work/environment-cleanliness</loc><priority>0.8</priority></url>
+  <url><loc>/trustees</loc><priority>0.7</priority></url>
+  <url><loc>/activities</loc><priority>0.8</priority></url>
+  <url><loc>/gallery</loc><priority>0.7</priority></url>
+  <url><loc>/transparency</loc><priority>0.8</priority></url>
+  <url><loc>/donate</loc><priority>0.9</priority></url>
+  <url><loc>/volunteer</loc><priority>0.8</priority></url>
+  <url><loc>/contact</loc><priority>0.8</priority></url>
+  <url><loc>/faq</loc><priority>0.6</priority></url>
+  <url><loc>/privacy-policy</loc><priority>0.4</priority></url>
+  <url><loc>/terms</loc><priority>0.4</priority></url>
+</urlset>

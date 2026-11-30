@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Maa Shiva Sewa Sansthan Trust emblem</title>
+  <desc id="desc">Circular navy and gold emblem with the Hindi trust name, trident, damaru, diya held in caring hands, Indian flag and the motto Sewa Paramo Dharma.</desc>
+  <defs>
+    <radialGradient id="navy" cx="50%" cy="42%" r="65%">
+      <stop offset="0" stop-color="#17357c"/>
+      <stop offset=".58" stop-color="#0b1d4d"/>
+      <stop offset="1" stop-color="#061433"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7e7a6"/>
+      <stop offset=".30" stop-color="#d4af37"/>
+      <stop offset=".62" stop-color="#a97810"/>
+      <stop offset="1" stop-color="#f1d27a"/>
+    </linearGradient>
+    <linearGradient id="goldDeep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#efd27b"/>
+      <stop offset="1" stop-color="#a97810"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdf0"/>
+      <stop offset=".45" stop-color="#ffd66b"/>
+      <stop offset="1" stop-color="#e89516"/>
+    </linearGradient>
+    <linearGradient id="banner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7df94"/>
+      <stop offset=".5" stop-color="#c39b2c"/>
+      <stop offset="1" stop-color="#9b7010"/>
+    </linearGradient>
+    <path id="arcTop" d="M 168 500 A 332 332 0 0 1 832 500"/>
+  </defs>
+
+  <circle cx="500" cy="500" r="492" fill="url(#gold)"/>
+  <circle cx="500" cy="500" r="478" fill="#f4e3aa"/>
+  <circle cx="500" cy="500" r="464" fill="url(#navy)"/>
+  <circle cx="500" cy="500" r="448" fill="none" stroke="#d4af37" stroke-width="3" opacity=".9"/>
+  <circle cx="500" cy="500" r="364" fill="none" stroke="#d4af37" stroke-width="3" opacity=".8"/>
+  <circle cx="500" cy="500" r="355" fill="none" stroke="#f2d989" stroke-width="1" opacity=".6"/>
+
+  <text font-family="'Noto Serif Devanagari','Noto Sans Devanagari',Mangal,serif" font-size="47" font-weight="700" fill="#fffdf5" text-anchor="middle" letter-spacing="1">
+    <textPath href="#arcTop" startOffset="50%">शिवा सेवा संस्थान ट्रस्ट</textPath>
+  </text>
+  <text x="155" y="393" font-family="'Noto Serif Devanagari','Noto Sans Devanagari',Mangal,serif" font-size="58" font-weight="700" fill="url(#goldDeep)" text-anchor="middle" transform="rotate(-51 155 393)">माँ</text>
+  <text x="180" y="565" font-family="'Noto Serif Devanagari','Noto Sans Devanagari',Mangal,serif" font-size="54" font-weight="700" fill="url(#goldDeep)" text-anchor="middle">ॐ</text>
+  <text x="820" y="565" font-family="'Noto Serif Devanagari','Noto Sans Devanagari',Mangal,serif" font-size="54" font-weight="700" fill="url(#goldDeep)" text-anchor="middle">ॐ</text>
+  <g fill="#d4af37" opacity=".95">
+    <path d="M190 475c-22 0-35 14-35 25 0 8 7 14 15 14 11 0 16-10 20-20 3 10 9 20 20 20 8 0 15-6 15-14 0-11-13-25-35-25z" opacity=".9"/>
+    <path d="M810 475c-22 0-35 14-35 25 0 8 7 14 15 14 11 0 16-10 20-20 3 10 9 20 20 20 8 0 15-6 15-14 0-11-13-25-35-25z" opacity=".9"/>
+    <circle cx="190" cy="555" r="5"/><circle cx="190" cy="575" r="4"/><circle cx="190" cy="593" r="3"/>
+    <circle cx="810" cy="555" r="5"/><circle cx="810" cy="575" r="4"/><circle cx="810" cy="593" r="3"/>
+    <path d="M158 650c14-12 32-12 42 0 10-12 28-12 42 0" fill="none" stroke="#d4af37" stroke-width="4" stroke-linecap="round"/>
+    <path d="M758 650c14-12 32-12 42 0 10-12 28-12 42 0" fill="none" stroke="#d4af37" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <g opacity=".28" stroke="#f2d989" stroke-width="3" fill="none">
+    <path d="M500 300v-52M500 520l-94 70M500 520l94 70M500 520l-125 20M500 520l125 20M500 520l-140-38M500 520l140-38"/>
+  </g>
+
+  <g fill="none" stroke="url(#goldDeep)" stroke-width="8" stroke-linecap="round">
+    <path d="M500 247v226"/>
+    <path d="M500 285c-63-45-117-25-117-25 34 56 92 59 117 25z"/>
+    <path d="M500 285c63-45 117-25 117-25-34 56-92 59-117 25z"/>
+    <path d="M500 263c-19-16-19-36-19-36 15 2 19 21 19 21M500 263c19-16 19-36 19-36-15 2-19 21-19 21"/>
+  </g>
+  <g>
+    <rect x="453" y="342" width="94" height="70" rx="30" fill="#7b3f1a" stroke="#d4af37" stroke-width="5"/>
+    <path d="M453 360c-22-13-35-7-35 10s15 24 35 17M547 360c22-13 35-7 35 10s-15 24-35 17" fill="#5b2e12" stroke="#d4af37" stroke-width="4"/>
+    <path d="M486 344v64M514 344v64M459 376h82" stroke="#f0d7a0" stroke-width="2" opacity=".8"/>
+    <path d="M500 345c-14 22-14 42 0 63M500 345c14 22 14 42 0 63" fill="none" stroke="#870b2b" stroke-width="6"/>
+  </g>
+  <path d="M596 321c-20 6-30 22-28 38 2 17 18 28 36 25-12-8-16-21-12-34 4-13 3-23 4-29z" fill="#fff8e6" opacity=".96"/>
+
+  <path d="M500 427c9 25 26 39 26 60 0 19-12 31-26 31s-26-12-26-31c0-22 17-35 26-60z" fill="url(#flame)"/>
+  <path d="M500 458c4 11 11 18 11 28 0 9-5 14-11 14s-11-5-11-14c0-10 7-17 11-28z" fill="#fffbe8"/>
+  <g>
+    <path d="M418 582c50-16 112-16 164 0-7 35-37 57-82 57s-75-22-82-57z" fill="url(#goldDeep)" stroke="#7d5910" stroke-width="3"/>
+    <ellipse cx="500" cy="584" rx="82" ry="17" fill="#8c6111"/>
+    <ellipse cx="500" cy="582" rx="72" ry="12" fill="#f4d888"/>
+    <path d="M451 607c25 11 73 11 98 0M440 591h120" stroke="#8a5b0d" stroke-width="2" fill="none" opacity=".7"/>
+    <path d="M500 530c-12 0-21 9-21 21h42c0-12-9-21-21-21z" fill="#9b7010"/>
+  </g>
+  <g fill="none" stroke="url(#goldDeep)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M444 559c-25 16-54 31-74 58-14 19-8 42 13 48 20 6 37-7 52-24 12-14 25-31 39-44"/>
+    <path d="M556 559c25 16 54 31 74 58 14 19 8 42-13 48-20 6-37-7-52-24-12-14-25-31-39-44"/>
+    <path d="M359 641c-15 8-21 21-12 31 8 10 24 9 36 0M641 641c15 8 21 21 12 31-8 10-24 9-36 0"/>
+  </g>
+
+  <g fill="#d9b54d" opacity=".95">
+    <path d="M212 704c-12-52-8-106 16-153" fill="none" stroke="#d4af37" stroke-width="5"/>
+    <g>
+      <ellipse cx="209" cy="670" rx="15" ry="34" transform="rotate(-30 209 670)"/>
+      <ellipse cx="201" cy="618" rx="15" ry="35" transform="rotate(-26 201 618)"/>
+      <ellipse cx="206" cy="565" rx="14" ry="33" transform="rotate(-14 206 565)"/>
+      <ellipse cx="226" cy="523" rx="13" ry="30" transform="rotate(4 226 523)"/>
+      <ellipse cx="252" cy="567" rx="12" ry="28" transform="rotate(33 252 567)"/>
+      <ellipse cx="248" cy="618" rx="12" ry="29" transform="rotate(30 248 618)"/>
+      <ellipse cx="246" cy="666" rx="12" ry="28" transform="rotate(25 246 666)"/>
+    </g>
+    <path d="M788 704c12-52 8-106-16-153" fill="none" stroke="#d4af37" stroke-width="5"/>
+    <g>
+      <ellipse cx="791" cy="670" rx="15" ry="34" transform="rotate(30 791 670)"/>
+      <ellipse cx="799" cy="618" rx="15" ry="35" transform="rotate(26 799 618)"/>
+      <ellipse cx="794" cy="565" rx="14" ry="33" transform="rotate(14 794 565)"/>
+      <ellipse cx="774" cy="523" rx="13" ry="30" transform="rotate(-4 774 523)"/>
+      <ellipse cx="748" cy="567" rx="12" ry="28" transform="rotate(-33 748 567)"/>
+      <ellipse cx="752" cy="618" rx="12" ry="29" transform="rotate(-30 752 618)"/>
+      <ellipse cx="754" cy="666" rx="12" ry="28" transform="rotate(-25 754 666)"/>
+    </g>
+  </g>
+
+  <g>
+    <path d="M190 748h620l-32 44H222z" fill="url(#gold)"/>
+    <path d="M202 756h596l-9 28H211z" fill="#0b1d4d"/>
+    <text x="500" y="778" font-family="'Noto Serif Devanagari','Noto Sans Devanagari',Mangal,serif" font-size="33" font-weight="700" fill="#fff8e6" text-anchor="middle">॥ सेवा परमो धर्मः ॥</text>
+    <path d="M190 748l-56-24 30 45-20 23zM810 748l56-24-30 45 20 23z" fill="url(#goldDeep)"/>
+  </g>
+
+  <g>
+    <path d="M354 812h292v25H354z" fill="#ff9933"/>
+    <path d="M354 837h292v25H354z" fill="#ffffff"/>
+    <path d="M354 862h292v25H354z" fill="#138808"/>
+    <circle cx="500" cy="849" r="18" fill="#fff" stroke="#0b1d4d" stroke-width="2"/>
+    <g stroke="#0b1d4d" stroke-width="1.6">
+      <path d="M500 833v32M484 849h32M489 838l22 22M511 838l-22 22"/>
+      <circle cx="500" cy="849" r="4" fill="#0b1d4d"/>
+    </g>
+  </g>
+
+  <g>
+    <path d="M243 895c18-18 42-18 60 0 18-18 42-18 60 0v88H243zM637 895c18-18 42-18 60 0 18-18 42-18 60 0v88H637z" fill="url(#banner)" stroke="#80600e" stroke-width="2"/>
+    <path d="M270 917h460l26 31-26 31H270l-26-31z" fill="url(#banner)" stroke="#80600e" stroke-width="3"/>
+    <path d="M278 927h444v41H278z" fill="#a37612" opacity=".32"/>
+    <text x="500" y="939" font-family="'Noto Serif Devanagari','Noto Sans Devanagari',Mangal,serif" font-size="21" font-weight="700" fill="#3d2404" text-anchor="middle">स्थापना वर्ष</text>
+    <text x="500" y="971" font-family="Georgia,'Times New Roman',serif" font-size="32" font-weight="700" fill="#2f1d04" text-anchor="middle" letter-spacing="5">2026</text>
+    <path d="M315 949l7 7 15-15 15 15 7-7-22-22zM658 949l7 7 15-15 15 15 7-7-22-22z" fill="#3d2404"/>
+  </g>
+</svg>
