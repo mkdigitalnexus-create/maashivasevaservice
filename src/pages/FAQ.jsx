@@ -6,7 +6,7 @@ import { Accordion, Action, InlineNotice, Ornament, PageHero, SectionHeading } f
 import { seoCopy, useSeo } from "../lib/useSeo";
 
 export default function FAQ() {
-  useSeo(seoCopy.faq);
+  useSeo({ ...seoCopy.faq, faqs });
   const { t, pick } = useLang();
   const items = faqs.map((item) => ({ q: pick(item.q), a: pick(item.a) }));
 

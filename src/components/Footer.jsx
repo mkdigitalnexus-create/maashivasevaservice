@@ -13,6 +13,7 @@ export default function Footer() {
     { to: "/", key: "home" },
     { to: "/about", key: "about" },
     { to: "/our-work", key: "ourWork" },
+    { to: "/locations", key: "locations" },
     { to: "/trustees", key: "trustees" },
     { to: "/activities", key: "activities" },
     { to: "/gallery", key: "gallery" },
@@ -79,6 +80,14 @@ export default function Footer() {
             <div className="mt-4 flex items-start gap-2.5 text-[0.78rem] leading-6 text-ivory/65">
               <MapPin size={15} className="mt-1 shrink-0 text-gold" aria-hidden="true" />
               <address className="not-italic">{t("registeredAddress")}</address>
+            </div>
+            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[10px]">
+              <Link to="/locations/ayodhya-faizabad" className="text-gold-soft underline decoration-gold/40 underline-offset-4 hover:text-gold">
+                {pick({ en: "Ayodhya & Faizabad Hub", hi: "अयोध्या एवं फैजाबाद केंद्र" })}
+              </Link>
+              <Link to="/locations/uttar-pradesh" className="text-gold-soft underline decoration-gold/40 underline-offset-4 hover:text-gold">
+                {pick({ en: "Uttar Pradesh Rollout", hi: "उत्तर प्रदेश विस्तार" })}
+              </Link>
             </div>
             <p className="mt-3 text-[10px] leading-5 text-ivory/45">{t("contactPending")}</p>
             <Link to="/contact" className="mt-4 inline-flex border-b border-gold/40 pb-1 text-[10px] font-bold uppercase tracking-[0.12em] text-gold-soft transition hover:text-gold">

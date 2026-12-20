@@ -10,6 +10,8 @@ import Trustees from "../pages/Trustees";
 import Activities from "../pages/Activities";
 import ActivityDetail from "../pages/ActivityDetail";
 import Gallery from "../pages/Gallery";
+import Locations from "../pages/Locations";
+import LocationDetail from "../pages/LocationDetail";
 import Transparency from "../pages/Transparency";
 import Donate from "../pages/Donate";
 import Volunteer from "../pages/Volunteer";
@@ -34,6 +36,8 @@ export default function SiteApp() {
             <Route path="activities" element={<Activities />} />
             <Route path="activities/:slug" element={<ActivityDetail />} />
             <Route path="gallery" element={<Gallery />} />
+            <Route path="locations" element={<Locations />} />
+            <Route path="locations/:slug" element={<LocationDetail />} />
             <Route path="transparency" element={<Transparency />} />
             <Route path="donate" element={<Donate />} />
             <Route path="volunteer" element={<Volunteer />} />

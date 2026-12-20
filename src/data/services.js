@@ -18,6 +18,16 @@ export const services = [
       en: "Meeting a basic need is the first act of dignity.",
       hi: "बुनियादी जरूरत पूरी करना गरिमा का पहला कदम है।",
     },
+    aeoAnswer: {
+      en: "Under Poor & Needy Assistance (Objectives 1–5), Maa Shiva Sewa Sansthan Trust focuses on financial aid for poor families, food distribution, clothes and blanket drives, support for orphans and destitute individuals, and care for elderly and differently-abled people starting in Ayodhya and Faizabad, Uttar Pradesh.",
+      hi: "गरीब एवं असहाय लोगों की सहायता (उद्देश्य 1–5) के अंतर्गत माँ शिवा सेवा संस्थान ट्रस्ट अयोध्या और फैजाबाद, उत्तर प्रदेश से शुरुआत करते हुए गरीब परिवारों को आर्थिक मदद, भोजन, वस्त्र व कंबल वितरण, अनाथ-बेसहारा और वृद्ध-दिव्यांग व्यक्तियों की सहायता करता है।",
+    },
+    keywords: [
+      "Poor and needy assistance Ayodhya",
+      "Food distribution NGO Uttar Pradesh",
+      "Blanket donation Faizabad",
+      "Orphan elderly support trust India",
+    ],
     intro: [
       {
         en: "For a family caught between daily wages and rising costs, a meal, a blanket or a school bag can restore more than comfort — it can restore hope. This service category brings the Trust's founding purpose into everyday practice: to stand beside people in need without judgement.",
@@ -30,24 +40,29 @@ export const services = [
     ],
     objectives: [
       {
+        globalNumber: 1,
         en: "Provide financial assistance to poor and economically weaker families.",
-        hi: "गरीब एवं आर्थिक रूप से कमजोर परिवारों को आर्थिक सहायता।",
+        hi: "गरीब परिवारों को आर्थिक सहायता।",
       },
       {
+        globalNumber: 2,
         en: "Organise food distribution and community bhandaras for people in need and those who are hungry.",
-        hi: "जरूरतमंद एवं भूखे लोगों को भोजन वितरण और भंडारे का आयोजन।",
+        hi: "जरूरतमंद लोगों को भोजन वितरण।",
       },
       {
-        en: "Distribute clothing, blankets, footwear and essential items.",
-        hi: "वस्त्र, कंबल, जूते और आवश्यक सामग्री वितरण।",
+        globalNumber: 3,
+        en: "Distribute clothing, blankets, footwear and essential items to the poor.",
+        hi: "गरीबों को कपड़े और कंबल वितरण।",
       },
       {
+        globalNumber: 4,
         en: "Support orphaned, helpless and destitute individuals.",
-        hi: "अनाथ, बेसहारा एवं निराश्रित व्यक्तियों की सहायता।",
+        hi: "अनाथ एवं बेसहारा लोगों की सहायता।",
       },
       {
+        globalNumber: 5,
         en: "Extend support to elderly, disabled and vulnerable people.",
-        hi: "वृद्ध, दिव्यांग एवं असहाय व्यक्तियों को सहयोग।",
+        hi: "वृद्ध एवं दिव्यांग व्यक्तियों की सहायता।",
       },
     ],
     approach: [
@@ -94,6 +109,16 @@ export const services = [
       en: "Even in farewell, no one should be alone.",
       hi: "विदाई में भी किसी को अकेला नहीं छोड़ना चाहिए।",
     },
+    aeoAnswer: {
+      en: "Under Dignified Last Rites (Objectives 6–9), Maa Shiva Sewa Sansthan Trust coordinates with police and local administration for respectful cremation of unclaimed bodies, provides free shrouds (kafan) and funeral materials (wood, cow-dung cakes, ghee, oil, camphor, incense, flowers, arthi, bamboo, rope), and supports economically weaker families in Ayodhya and Uttar Pradesh.",
+      hi: "लावारिस शवों का अंतिम संस्कार (उद्देश्य 6–9) के अंतर्गत ट्रस्ट पुलिस प्रशासन से समन्वय कर अज्ञात शवों का सम्मानपूर्वक अंतिम संस्कार करवाता है और गरीब परिवारों को निःशुल्क कफन, लकड़ी, उपले, घी, तेल, कपूर, अगरबत्ती, फूल, अर्थी व बांस-रस्सी की सहायता प्रदान करता है।",
+    },
+    keywords: [
+      "Unclaimed body cremation Ayodhya",
+      "Dignified last rites NGO Uttar Pradesh",
+      "Free kafan and funeral support Faizabad",
+      "लावारिस शव अंतिम संस्कार अयोध्या",
+    ],
     sensitive: true,
     intro: [
       {
@@ -107,22 +132,74 @@ export const services = [
     ],
     objectives: [
       {
+        globalNumber: 6,
         en: "Support respectful last rites of unclaimed and unidentified deceased persons in accordance with administrative permissions and legal procedure.",
-        hi: "प्रशासनिक अनुमति एवं कानूनी प्रक्रिया के अनुसार लावारिस शवों के अंतिम संस्कार में सहयोग।",
+        hi: "लावारिस शवों का सम्मानपूर्वक अंतिम संस्कार।",
       },
       {
-        en: "Provide shrouds and last-rite materials to families living in poverty.",
-        hi: "गरीब परिवारों को कफन एवं अंतिम संस्कार सामग्री उपलब्ध कराना।",
+        globalNumber: 7,
+        en: "Donate shrouds (kafan) and last-rite materials to families living in poverty.",
+        hi: "गरीब परिवारों को कफन एवं अंतिम संस्कार सामग्री दान।",
       },
       {
-        en: "Support funeral arrangements according to the deceased person's religion and the family's beliefs.",
-        hi: "मृतक के धर्म एवं परिवार की मान्यताओं के अनुसार अंतिम संस्कार में सहयोग।",
+        globalNumber: 8,
+        en: "Support funeral arrangements according to cremation or other religious rites and family beliefs.",
+        hi: "शवों के दाह संस्कार या अन्य धार्मिक रीति के अनुसार अंतिम संस्कार में सहयोग।",
       },
       {
-        en: "Provide financial assistance to economically weaker families for last rites.",
-        hi: "आर्थिक रूप से कमजोर परिवारों को अंतिम संस्कार के लिए सहायता।",
+        globalNumber: 9,
+        en: "Provide financial assistance to helpless and economically weaker families for last rites.",
+        hi: "असहाय परिवारों को अंतिम संस्कार के लिए आर्थिक सहायता।",
       },
     ],
+    detailedArrangements: {
+      title: {
+        en: "10-Point Dignified Last Rites Arrangement Charter",
+        hi: "लावारिस शवों के अंतिम संस्कार की व्यवस्था — 10 प्रमुख बिंदु",
+      },
+      items: [
+        {
+          en: "Arrange dignified last rites for unclaimed and unidentified bodies in accordance with lawful procedure.",
+          hi: "लावारिस एवं अज्ञात शवों का सम्मानपूर्वक अंतिम संस्कार करवाना।",
+        },
+        {
+          en: "Provide financial and material assistance to poor and helpless families for the last rites of the deceased.",
+          hi: "गरीब एवं असहाय परिवारों को मृतक के अंतिम संस्कार में आर्थिक एवं सामग्री संबंधी सहायता देना।",
+        },
+        {
+          en: "Provide free shroud (kafan) to families in need.",
+          hi: "जरूरतमंद परिवारों को निःशुल्क कफन उपलब्ध कराना।",
+        },
+        {
+          en: "Donate wood, cow-dung cakes (upale), ghee, oil, camphor, incense sticks, flowers and other essential funeral items.",
+          hi: "अंतिम संस्कार के लिए लकड़ी, उपले, घी, तेल, कपूर, अगरबत्ती, फूल एवं अन्य आवश्यक सामग्री दान करना।",
+        },
+        {
+          en: "Provide bier (arthi), bamboo, rope and essential supplies needed to carry the deceased.",
+          hi: "मृतक को ले जाने के लिए अर्थी, बांस, रस्सी एवं अन्य आवश्यक सामग्री उपलब्ध कराना।",
+        },
+        {
+          en: "Assist economically weaker families in transporting the body up to the cremation ground (shamshan ghat).",
+          hi: "आर्थिक रूप से कमजोर परिवारों को श्मशान घाट तक शव ले जाने में सहयोग करना।",
+        },
+        {
+          en: "Coordinate with the concerned police administration and government departments for the last rites of unclaimed bodies.",
+          hi: "लावारिस शवों के अंतिम संस्कार के लिए संबंधित पुलिस प्रशासन एवं सरकारी विभागों से समन्वय करना।",
+        },
+        {
+          en: "Ensure no poor family is deprived of performing the last rites of their loved one due to financial hardship.",
+          hi: "किसी भी गरीब परिवार को आर्थिक अभाव के कारण अपने परिजन के अंतिम संस्कार से वंचित नहीं रहने देना।",
+        },
+        {
+          en: "Uphold full dignity, respect and humanity for every deceased person.",
+          hi: "मृतक व्यक्ति की गरिमा, सम्मान एवं मानवता का पूरा ध्यान रखना।",
+        },
+        {
+          en: "Promote human service, compassion, mutual support and social responsibility in society.",
+          hi: "समाज में मानव सेवा, दया, सहयोग एवं सामाजिक जिम्मेदारी की भावना को बढ़ावा देना।",
+        },
+      ],
+    },
     approach: [
       {
         en: "Obtain and follow applicable administrative permissions and prescribed procedures before any assistance.",
@@ -171,6 +248,15 @@ export const services = [
       en: "A child's potential is not a privilege. It is a promise.",
       hi: "बच्चे की क्षमता विशेषाधिकार नहीं, एक वादा है।",
     },
+    aeoAnswer: {
+      en: "Under Education & Child Welfare (Objectives 10–13), Maa Shiva Sewa Sansthan Trust supports free education for underprivileged children, books, notebooks and school uniforms, student scholarships, and educational aid for orphaned children across Ayodhya and Uttar Pradesh.",
+      hi: "शिक्षा एवं बाल कल्याण (उद्देश्य 10–13) के अंतर्गत ट्रस्ट गरीब बच्चों को निःशुल्क शिक्षा, किताबें, कॉपी व स्कूल ड्रेस वितरण, छात्रवृत्ति और अनाथ बच्चों की शिक्षा में सहयोग प्रदान करता है।",
+    },
+    keywords: [
+      "Child education NGO Ayodhya",
+      "Free books and school uniform donation Uttar Pradesh",
+      "Student scholarship trust Faizabad",
+    ],
     intro: [
       {
         en: "Education carries both opportunity and protection. For a child in difficult circumstances, a complete school kit, continued fees, a supportive teacher or a safe place to study can change the direction of a life.",
@@ -183,20 +269,24 @@ export const services = [
     ],
     objectives: [
       {
-        en: "Support access to free or assisted education for children in need.",
-        hi: "जरूरतमंद बच्चों को निःशुल्क अथवा सहायता आधारित शिक्षा उपलब्ध कराने में सहयोग।",
+        globalNumber: 10,
+        en: "Support access to free education for poor and needy children.",
+        hi: "गरीब बच्चों को निःशुल्क शिक्षा।",
       },
       {
-        en: "Distribute books, notebooks, stationery and school uniforms.",
-        hi: "पुस्तकें, कॉपी, स्टेशनरी और स्कूल ड्रेस वितरित करना।",
+        globalNumber: 11,
+        en: "Distribute books, notebooks, stationery and school uniforms to children.",
+        hi: "बच्चों को किताबें, कॉपी एवं स्कूल ड्रेस वितरण।",
       },
       {
-        en: "Offer scholarships and financial assistance to economically weaker and meritorious students.",
-        hi: "आर्थिक रूप से कमजोर एवं मेधावी विद्यार्थियों को छात्रवृत्ति और आर्थिक सहायता।",
+        globalNumber: 12,
+        en: "Offer scholarships to poor and meritorious students.",
+        hi: "गरीब बच्चों को छात्रवृत्ति।",
       },
       {
-        en: "Support the education and all-round development of orphaned, abandoned and underprivileged children.",
-        hi: "अनाथ, बेसहारा एवं वंचित बच्चों की शिक्षा और सर्वांगीण विकास में सहयोग।",
+        globalNumber: 13,
+        en: "Support the education and all-round development of orphaned children.",
+        hi: "अनाथ बच्चों की शिक्षा में सहयोग।",
       },
     ],
     approach: [
@@ -243,6 +333,16 @@ export const services = [
       en: "Care should not wait for a family to find the money.",
       hi: "देखभाल को परिवार के पास पैसा आने का इंतजार नहीं करना चाहिए।",
     },
+    aeoAnswer: {
+      en: "Under Healthcare Services (Objectives 14–18), Maa Shiva Sewa Sansthan Trust plans free medical check-up camps, voluntary blood donation drives, essential medicines for poor patients, hospital transport help and ambulance coordination in Ayodhya, Faizabad and expanding UP districts.",
+      hi: "स्वास्थ्य एवं चिकित्सा सेवा (उद्देश्य 14–18) के अंतर्गत ट्रस्ट निःशुल्क स्वास्थ्य शिविर, रक्तदान शिविर, गरीब मरीजों को दवा सहायता, अस्पताल पहुँचाने में मदद और एंबुलेंस सेवा सहयोग पर कार्य करता है।",
+    },
+    keywords: [
+      "Free medical camp Ayodhya",
+      "Blood donation camp Faizabad",
+      "Poor patient medicine help UP",
+      "Ambulance support NGO Uttar Pradesh",
+    ],
     intro: [
       {
         en: "For many families, a diagnosis is only the beginning of a difficult journey: distance, cost, paperwork and uncertain transport can place basic healthcare out of reach. The Trust intends to help close that distance.",
@@ -255,24 +355,29 @@ export const services = [
     ],
     objectives: [
       {
+        globalNumber: 14,
         en: "Organise free health check-ups and medical camps.",
-        hi: "निःशुल्क स्वास्थ्य परीक्षण एवं चिकित्सा शिविर।",
+        hi: "निःशुल्क स्वास्थ्य शिविर।",
       },
       {
+        globalNumber: 15,
         en: "Organise blood donation camps and voluntary blood donation awareness.",
-        hi: "रक्तदान शिविर और स्वैच्छिक रक्तदान जागरूकता।",
+        hi: "रक्तदान शिविर का आयोजन।",
       },
       {
+        globalNumber: 16,
         en: "Provide medicines and medical assistance to poor patients.",
-        hi: "गरीब मरीजों को दवाइयाँ और चिकित्सा सहायता।",
+        hi: "गरीब मरीजों को दवा उपलब्ध कराना।",
       },
       {
-        en: "Help patients reach hospitals and health centres.",
-        hi: "मरीजों को अस्पताल एवं स्वास्थ्य केंद्र तक पहुँचाने में सहायता।",
+        globalNumber: 17,
+        en: "Help needy patients reach hospitals and health centres.",
+        hi: "जरूरतमंद मरीजों को अस्पताल पहुंचाने में सहायता।",
       },
       {
-        en: "Arrange or support ambulance, hearse and transport services.",
-        hi: "एंबुलेंस, शव वाहन और परिवहन सेवाओं की व्यवस्था अथवा सहयोग।",
+        globalNumber: 18,
+        en: "Support and help arrange ambulance and patient transport services.",
+        hi: "एंबुलेंस सेवा उपलब्ध कराने में सहयोग।",
       },
     ],
     approach: [
@@ -319,6 +424,15 @@ export const services = [
       en: "When a woman rises, a whole family rises with her.",
       hi: "जब एक महिला आगे बढ़ती है, तो पूरा परिवार साथ बढ़ता है।",
     },
+    aeoAnswer: {
+      en: "Under Women & Girl Child Welfare (Objectives 19–22), Maa Shiva Sewa Sansthan Trust promotes vocational and employment training for poor women, financial aid for women in distress, girls' education, and safety and rights awareness programmes.",
+      hi: "महिला एवं बालिका कल्याण (उद्देश्य 19–22) के अंतर्गत ट्रस्ट गरीब महिलाओं को रोजगार प्रशिक्षण, जरूरतमंद महिलाओं को आर्थिक सहायता, बालिका शिक्षा प्रोत्साहन तथा महिला सुरक्षा व जागरूकता कार्यक्रम संचालित करता है।",
+    },
+    keywords: [
+      "Women empowerment NGO Ayodhya",
+      "Girl child education Uttar Pradesh",
+      "Women skill training Faizabad",
+    ],
     intro: [
       {
         en: "Economic independence, education and personal safety are deeply connected. The Trust's women and girl-child programmes will focus on practical pathways: a marketable skill, continued schooling, access to health information and awareness of legal rights.",
@@ -331,20 +445,24 @@ export const services = [
     ],
     objectives: [
       {
-        en: "Provide self-employment, skill development and employment training for women living in poverty.",
-        hi: "गरीब महिलाओं को स्वरोजगार, कौशल विकास एवं रोजगार प्रशिक्षण।",
+        globalNumber: 19,
+        en: "Provide employment and self-employment skill training to poor women.",
+        hi: "गरीब महिलाओं को रोजगार प्रशिक्षण।",
       },
       {
+        globalNumber: 20,
         en: "Provide financial and social assistance to women in need.",
-        hi: "जरूरतमंद महिलाओं को आर्थिक एवं सामाजिक सहायता।",
+        hi: "जरूरतमंद महिलाओं को आर्थिक सहायता।",
       },
       {
-        en: "Promote the education, health, safety and all-round development of girls.",
-        hi: "बालिकाओं की शिक्षा, स्वास्थ्य, सुरक्षा एवं सर्वांगीण विकास को बढ़ावा देना।",
+        globalNumber: 21,
+        en: "Promote the education, health and all-round development of girls.",
+        hi: "बालिकाओं की शिक्षा को बढ़ावा देना।",
       },
       {
+        globalNumber: 22,
         en: "Run awareness programmes on women's safety, rights and social equality.",
-        hi: "महिला सुरक्षा, अधिकारों एवं सामाजिक समानता के लिए जागरूकता कार्यक्रम।",
+        hi: "महिला सुरक्षा एवं जागरूकता कार्यक्रम।",
       },
     ],
     approach: [
@@ -391,6 +509,15 @@ export const services = [
       en: "A community becomes stronger when no household stands alone.",
       hi: "जब कोई घर अकेला नहीं खड़ा होता, तो पूरा समुदाय मजबूत होता है।",
     },
+    aeoAnswer: {
+      en: "Under Social & Public Welfare (Objectives 23–26), Maa Shiva Sewa Sansthan Trust supports old-age homes and orphanages, aids natural disaster victims, assists poor families with daughters' weddings, and conducts de-addiction and social awareness campaigns.",
+      hi: "सामाजिक एवं जनकल्याण (उद्देश्य 23–26) के अंतर्गत ट्रस्ट वृद्धाश्रम व अनाथालय सहायता, प्राकृतिक आपदा राहत, गरीब परिवारों की बेटियों के विवाह में सहयोग और नशा मुक्ति जागरूकता अभियान चलाता है।",
+    },
+    keywords: [
+      "Old age home orphanage support Ayodhya",
+      "Disaster relief NGO Uttar Pradesh",
+      "De-addiction awareness Faizabad",
+    ],
     intro: [
       {
         en: "Public welfare calls for both immediate relief and patient social change. The Trust intends to support old-age homes and orphanages, respond in times of disaster and stand with families around major life events that can become a financial crisis.",
@@ -403,20 +530,24 @@ export const services = [
     ],
     objectives: [
       {
-        en: "Support old-age homes and orphanages.",
-        hi: "वृद्धाश्रम एवं अनाथालयों की सहायता।",
+        globalNumber: 23,
+        en: "Support old-age homes and orphanages with essential supplies and care.",
+        hi: "वृद्धाश्रम एवं अनाथालय की सहायता।",
       },
       {
-        en: "Assist people affected by floods, earthquakes, fire, epidemics and other disasters.",
-        hi: "बाढ़, भूकंप, आग, महामारी और अन्य आपदाओं के पीड़ितों की सहायता।",
+        globalNumber: 24,
+        en: "Assist people affected by natural disasters such as floods, earthquakes, fire and epidemics.",
+        hi: "प्राकृतिक आपदा पीड़ितों की मदद।",
       },
       {
+        globalNumber: 25,
         en: "Provide financial and material support for the marriages of daughters from poor families.",
-        hi: "गरीब परिवारों की बेटियों के विवाह में आर्थिक एवं सामग्री संबंधी सहयोग।",
+        hi: "गरीब परिवारों की बेटियों के विवाह में सहयोग।",
       },
       {
+        globalNumber: 26,
         en: "Promote de-addiction and social awareness campaigns.",
-        hi: "नशा मुक्ति और सामाजिक जागरूकता अभियान।",
+        hi: "नशा मुक्ति एवं सामाजिक जागरूकता अभियान।",
       },
     ],
     approach: [
@@ -471,6 +602,15 @@ export const services = [
       en: "To care for nature is to care for the generations still to come.",
       hi: "प्रकृति की देखभाल करना आने वाली पीढ़ियों की देखभाल करना है।",
     },
+    aeoAnswer: {
+      en: "Under Environment & Cleanliness (Objectives 27–30), Maa Shiva Sewa Sansthan Trust champions tree plantation drives, public cleanliness initiatives, water conservation and drinking water access, and gau seva alongside food and care for animals and birds.",
+      hi: "पर्यावरण एवं स्वच्छता (उद्देश्य 27–30) के अंतर्गत ट्रस्ट वृक्षारोपण अभियान, स्वच्छता अभियान, जल संरक्षण एवं पेयजल व्यवस्था तथा गौसेवा एवं पशु-पक्षियों की देखभाल के लिए कार्य करता है।",
+    },
+    keywords: [
+      "Tree plantation NGO Ayodhya",
+      "Gau seva Uttar Pradesh",
+      "Water conservation cleanliness Faizabad",
+    ],
     intro: [
       {
         en: "A clean, green and water-secure neighbourhood is a shared responsibility. The Trust's environmental work brings tree plantation, local cleanliness drives and water stewardship together with compassion for animals and birds.",
@@ -483,20 +623,24 @@ export const services = [
     ],
     objectives: [
       {
-        en: "Promote tree plantation and the protection of plants.",
-        hi: "वृक्षारोपण एवं पौधों के संरक्षण को बढ़ावा देना।",
+        globalNumber: 27,
+        en: "Promote tree plantation drives and the protection of saplings.",
+        hi: "वृक्षारोपण अभियान।",
       },
       {
-        en: "Run cleanliness drives in public places, schools, rural areas and urban neighbourhoods.",
-        hi: "सार्वजनिक स्थानों, विद्यालयों और ग्रामीण एवं शहरी क्षेत्रों में स्वच्छता अभियान।",
+        globalNumber: 28,
+        en: "Run cleanliness campaigns in public places, schools, rural and urban neighbourhoods.",
+        hi: "स्वच्छता अभियान।",
       },
       {
-        en: "Support water conservation, rainwater harvesting and arrangements for drinking water.",
-        hi: "जल संरक्षण, वर्षा जल संचयन और पेयजल व्यवस्था।",
+        globalNumber: 29,
+        en: "Support water conservation, rainwater harvesting and drinking water arrangements.",
+        hi: "जल संरक्षण एवं पेयजल व्यवस्था।",
       },
       {
-        en: "Support cow seva and the care, food and treatment of animals and birds.",
-        hi: "गौसेवा, पशु-पक्षियों की देखभाल, भोजन एवं उपचार की व्यवस्था।",
+        globalNumber: 30,
+        en: "Support gau seva (cow care) and food, water and treatment for animals and birds.",
+        hi: "गौसेवा एवं पशु-पक्षियों की देखभाल।",
       },
     ],
     approach: [
@@ -530,9 +674,15 @@ export const services = [
   },
 ];
 
-export const totalObjectives = services.reduce(
-  (sum, service) => sum + service.objectives.length,
-  0
+export const allObjectives = services.flatMap((service) =>
+  service.objectives.map((obj) => ({
+    ...obj,
+    serviceSlug: service.slug,
+    serviceNumber: service.number,
+    serviceTitle: service.title,
+  }))
 );
+
+export const totalObjectives = allObjectives.length;
 
 export const getService = (slug) => services.find((service) => service.slug === slug);

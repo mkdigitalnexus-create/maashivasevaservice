@@ -3,6 +3,7 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, CheckCircle2, FileText, Heart, ShieldAlert, Users } from "lucide-react";
 import { useLang } from "../lib/i18n";
 import { getService, services } from "../data/services";
+import { DOMAIN, canonicalUrl } from "../data/seoConfig";
 import { Action, InlineNotice, PageHero, SectionHeading } from "../components/ui";
 import { Reveal } from "../components/Reveal";
 import ServiceIcon from "../components/ServiceIcon";
@@ -15,8 +16,29 @@ export default function ServiceDetail() {
 
   useSeo({
     title: service ? pick(service.title) : "Service area",
-    description: service ? pick(service.short) : "Explore the service areas of Maa Shiva Sewa Sansthan Trust.",
+    description: service ? (service.aeoAnswer ? pick(service.aeoAnswer) : pick(service.short)) : "Explore the service areas of Maa Shiva Sewa Sansthan Trust.",
     image: service?.image,
+    keywords: service?.keywords || [],
+    breadcrumbs: service
+      ? [
+          { name: "Home", path: "/" },
+          { name: "Our Work", path: "/our-work" },
+          { name: service.title.en, path: `/our-work/${service.slug}` },
+        ]
+      : [{ name: "Home", path: "/" }, { name: "Our Work", path: "/our-work" }],
+    extraSchemas: service
+      ? [
+          {
+            "@type": "Service",
+            name: service.title.en,
+            alternateName: service.title.hi,
+            url: canonicalUrl(`/our-work/${service.slug}`),
+            description: service.aeoAnswer?.en || service.short.en,
+            provider: { "@id": `${DOMAIN}/#organization` },
+            areaServed: ["Ayodhya", "Faizabad", "Uttar Pradesh", "India"],
+          },
+        ]
+      : [],
   });
 
   if (!service) return <Navigate to="/our-work" replace />;
@@ -66,6 +88,14 @@ export default function ServiceDetail() {
                 <p key={index}>{pick(paragraph)}</p>
               ))}
             </div>
+            {service.aeoAnswer ? (
+              <div className="mt-7 border border-gold/40 bg-ivory p-5" data-aeo-summary>
+                <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-gold-dark">
+                  {pick({ en: "Quick Summary", hi: "त्वरित सार" })}
+                </p>
+                <p className="mt-2 text-[0.86rem] leading-6 text-navy">{pick(service.aeoAnswer)}</p>
+              </div>
+            ) : null}
 
             {service.sensitive ? (
               <div className="mt-7">
@@ -138,13 +168,31 @@ export default function ServiceDetail() {
               <Reveal key={pick(objective)} delay={index * 0.04}>
                 <div className="flex h-full gap-4 border border-line bg-white p-5 transition hover:border-gold/60">
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-gold/40 font-display text-[11px] text-gold-dark">
-                    {String(index + 1).padStart(2, "0")}
+                    {String(objective.globalNumber || index + 1).padStart(2, "0")}
                   </span>
                   <p className="text-[0.86rem] leading-6 text-navy">{pick(objective)}</p>
                 </div>
               </Reveal>
             ))}
           </div>
+          {service.detailedArrangements ? (
+            <div className="mt-10 border border-gold/45 bg-white p-6 sm:p-8">
+              <p className="eyebrow">{pick({ en: "Detailed Arrangement Charter", hi: "विस्तृत व्यवस्था विवरण" })}</p>
+              <h3 className="mt-2 font-display text-[1.75rem] text-navy">
+                {pick(service.detailedArrangements.title)}
+              </h3>
+              <ol className="mt-6 grid gap-3 md:grid-cols-2">
+                {service.detailedArrangements.items.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-3 border border-line bg-paper p-4">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center border border-gold/50 bg-ivory font-display text-[10px] font-semibold text-gold-dark">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <span className="text-[0.82rem] leading-6 text-navy">{pick(item)}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ) : null}
         </div>
       </section>
 

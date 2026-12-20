@@ -141,7 +141,17 @@ function WorkDropdown({ onNavigate }) {
               ))}
             </div>
             <div className="flex items-center justify-between border-t border-line bg-ivory/60 px-6 py-3">
-              <span className="text-[10px] text-muted">{t("motto")}</span>
+              <Link
+                to="/locations"
+                onClick={() => {
+                  setOpen(false);
+                  onNavigate?.();
+                }}
+                className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-navy transition hover:text-maroon"
+              >
+                <MapPin size={11} className="text-gold-dark" aria-hidden="true" />
+                {pick({ en: "Ayodhya, UP & Expansion Hubs", hi: "अयोध्या, उ.प्र. एवं सेवा विस्तार केंद्र" })}
+              </Link>
               <Link
                 to="/donate"
                 onClick={() => {
@@ -172,6 +182,7 @@ export default function Header() {
     { to: "/", key: "home", end: true },
     { to: "/about", key: "about" },
     { work: true, key: "ourWork" },
+    { to: "/locations", key: "locations" },
     { to: "/trustees", key: "trustees" },
     { to: "/activities", key: "activities" },
     { to: "/gallery", key: "gallery" },
@@ -216,10 +227,13 @@ export default function Header() {
               <span className="mx-2 text-ivory/30" aria-hidden="true">|</span>
               {t("est")}
             </p>
-            <p className="hidden items-center gap-1.5 sm:flex">
+            <Link
+              to="/locations/ayodhya-faizabad"
+              className="hidden items-center gap-1.5 transition hover:text-gold-soft sm:flex"
+            >
               <MapPin size={10} className="text-gold" aria-hidden="true" />
               {t("ayodhya")}, India
-            </p>
+            </Link>
           </div>
         </div>
         <div

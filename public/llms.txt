@@ -1,0 +1,44 @@
+# Maa Shiva Sewa Sansthan Trust (माँ शिवा सेवा संस्थान ट्रस्ट)
+
+> Official public charitable and non-profit trust portal at https://maasevatrust.org, established in 2026 in Ayodhya (Faizabad), Uttar Pradesh, India. Guiding principle: "Sewa Paramo Dharma" (सेवा परमो धर्मः — Serving Humanity Is Our Greatest Duty).
+
+## Key Organisational Facts
+- **Name**: Maa Shiva Sewa Sansthan Trust / माँ शिवा सेवा संस्थान ट्रस्ट
+- **Domain**: https://maasevatrust.org
+- **Established**: 2026
+- **Legal Character**: Public Charitable & Non-Profit Trust (No 80G, 12AB, FCRA, CSR-1, or government affiliation is claimed as approved unless published on Transparency)
+- **Registered Office**: C/o Shri Jagdish Prasad Yadav, Gaddopur, Faizabad, Ayodhya, Uttar Pradesh - 224001, IN
+- **Languages**: English & Hindi (हिन्दी)
+- **Complete Knowledge File**: https://maasevatrust.org/llms-full.txt
+
+## 7 Core Service Pillars (Covering 30 Objectives)
+- [01. Poor & Needy Assistance (गरीब एवं असहाय लोगों की सहायता)](https://maasevatrust.org/our-work/poor-needy-assistance): Food, clothing, essentials and compassionate support for families facing hardship, hunger and neglect.
+- [02. Dignified Last Rites (लावारिस एवं अज्ञात शवों का सम्मानपूर्वक अंतिम संस्कार)](https://maasevatrust.org/our-work/dignified-last-rites): Standing with families and with those who have no one, so that every farewell is handled with dignity and legal care.
+- [03. Education & Child Welfare (शिक्षा एवं बाल कल्याण)](https://maasevatrust.org/our-work/education-child-welfare): Opening classroom doors for children whose potential should never be limited by their circumstances.
+- [04. Healthcare Services (स्वास्थ्य एवं चिकित्सा सेवा)](https://maasevatrust.org/our-work/healthcare): Bringing care closer to the doorstep through health camps, medicines, blood donation and transport support.
+- [05. Women & Girl Child Welfare (महिला एवं बालिका कल्याण)](https://maasevatrust.org/our-work/women-girl-child-welfare): Skills, safety, education and equal opportunity so women and girls can shape their own futures.
+- [06. Social & Public Welfare (सामाजिक एवं जनकल्याण)](https://maasevatrust.org/our-work/social-public-welfare): Support for institutions, disaster-affected families, daughters' weddings and community-wide awareness.
+- [07. Environment & Cleanliness (पर्यावरण एवं स्वच्छता)](https://maasevatrust.org/our-work/environment-cleanliness): Planting, protecting, conserving water and extending care to cows, animals and birds.
+
+## Active Launch Regions (Phase 1)
+- [Ayodhya & Faizabad (Uttar Pradesh)](https://maasevatrust.org/locations/ayodhya-faizabad): Maa Shiva Sewa Sansthan Trust is a public charitable and non-profit trust established in 2026 with its registered office at Gaddopur, Faizabad, Ayodhya, Uttar Pradesh – 224001, India. Starting in Ayodhya and Faizabad, the Trust works across 30 stated social service objectives covering food and blanket relief, dignified last rites with administrative permissions, free education, medical camps, women's skill training, disaster help, tree plantation and gau seva.
+- [Uttar Pradesh (Uttar Pradesh)](https://maasevatrust.org/locations/uttar-pradesh): Headquartered in Ayodhya (Faizabad), Uttar Pradesh, Maa Shiva Sewa Sansthan Trust is scaling week-by-week across Uttar Pradesh to deliver structured charitable support across seven core service areas and thirty objectives, beginning with the Ayodhya-Faizabad hub in Week 1 and expanding into neighbouring Avadh and Purvanchal districts.
+
+## Scheduled Expansion Regions (Week 2+ Rollout)
+- [Lucknow (Week 2 · Planned Expansion)](https://maasevatrust.org/locations/lucknow)
+- [Barabanki (Week 2 · Planned Expansion)](https://maasevatrust.org/locations/barabanki)
+- [Sultanpur (Week 2 · Planned Expansion)](https://maasevatrust.org/locations/sultanpur)
+- [Ambedkar Nagar (Week 2 · Planned Expansion)](https://maasevatrust.org/locations/ambedkar-nagar)
+- [Gonda & Basti (Week 2 · Planned Expansion)](https://maasevatrust.org/locations/gonda-basti)
+- [Varanasi & Prayagraj (Week 3+ · Purvanchal Expansion)](https://maasevatrust.org/locations/varanasi-prayagraj)
+- [Pan-India Network (Phase 3 · Pan-India Scope)](https://maasevatrust.org/locations/india-national)
+
+## Core Pages
+- [Home](https://maasevatrust.org/)
+- [About the Trust](https://maasevatrust.org/about)
+- [Our Work & 30 Objectives](https://maasevatrust.org/our-work)
+- [Service Locations & Rollout](https://maasevatrust.org/locations)
+- [Transparency & Documents](https://maasevatrust.org/transparency)
+- [Volunteer Registration](https://maasevatrust.org/volunteer)
+- [Contact Enquiry](https://maasevatrust.org/contact)
+- [Frequently Asked Questions](https://maasevatrust.org/faq)

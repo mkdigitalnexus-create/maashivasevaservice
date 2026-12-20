@@ -26,8 +26,10 @@ import {
 } from "lucide-react";
 import { useLang } from "../lib/i18n";
 import { services } from "../data/services";
+import { geoRegions, rolloutPhases } from "../data/geoExpansion";
 import {
   campaigns,
+  faqs,
   featuredInitiatives,
   galleryItems,
   impactFacts,
@@ -39,6 +41,7 @@ import { Reveal } from "../components/Reveal";
 import { BrandSeal } from "../components/Brand";
 import ServiceIcon from "../components/ServiceIcon";
 import CampaignCard from "../components/CampaignCard";
+import CharterExplorer from "../components/CharterExplorer";
 import { seoCopy, useSeo } from "../lib/useSeo";
 
 const helpCards = [
@@ -78,7 +81,10 @@ const helpCards = [
 ];
 
 export default function Home() {
-  useSeo(seoCopy.home);
+  useSeo({
+    ...seoCopy.home,
+    faqs: faqs.slice(0, 4),
+  });
   const { t, pick, lang } = useLang();
   const heroRef = useRef(null);
   const swiperRef = useRef(null);
@@ -148,7 +154,7 @@ export default function Home() {
                 </span>
               </h1>
 
-              <p data-hero-reveal className="mt-6 max-w-xl text-[0.94rem] leading-7 text-ivory/70">
+              <p data-hero-reveal data-aeo-summary className="mt-6 max-w-xl text-[0.94rem] leading-7 text-ivory/70">
                 {pick({
                   en: "Maa Shiva Sewa Sansthan Trust is committed to bringing hope, dignity and support to people in need through meaningful social initiatives across India.",
                   hi: "माँ शिवा सेवा संस्थान ट्रस्ट सम्पूर्ण भारत में सार्थक सामाजिक पहलों के माध्यम से जरूरतमंद लोगों तक आशा, गरिमा और सहयोग पहुँचाने के लिए प्रतिबद्ध है।",
@@ -417,6 +423,10 @@ export default function Home() {
                 </div>
               </Link>
             </Reveal>
+          </div>
+
+          <div className="mt-14">
+            <CharterExplorer />
           </div>
         </div>
       </section>
@@ -748,6 +758,64 @@ export default function Home() {
           <div className="mt-5 flex items-start gap-2 text-[9px] leading-4 text-muted">
             <Camera size={12} className="mt-0.5 shrink-0 text-gold-dark" aria-hidden="true" />
             {t("imageNote")}
+          </div>
+        </div>
+      </section>
+
+      <section className="section-pad border-t border-line bg-paper">
+        <div className="container-page">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <SectionHeading
+              eyebrow={pick({ en: "Regional launch & scalable rollout", hi: "क्षेत्रीय शुरुआत एवं चरणबद्ध विस्तार" })}
+              title={pick({ en: "Starting in Ayodhya & Faizabad. Scaling across Uttar Pradesh.", hi: "अयोध्या एवं फैजाबाद से शुरुआत। उत्तर प्रदेश में विस्तार।" })}
+              intro={pick({
+                en: "Anchored at our registered office in Gaddopur, Faizabad, Ayodhya (UP 224001), public outreach expands week-by-week into neighbouring Avadh and Purvanchal districts and across India.",
+                hi: "गद्दोपुर, फैजाबाद, अयोध्या (उ.प्र. 224001) स्थित पंजीकृत कार्यालय से प्रारंभ होकर हमारा सेवा नेटवर्क सप्ताह-दर-सप्ताह आसपास के जनपदों और सम्पूर्ण भारत में विस्तृत हो रहा है।",
+              })}
+            />
+            <Action to="/locations" variant="outline" className="shrink-0 self-start md:self-auto">
+              {pick({ en: "Explore all regions", hi: "सभी क्षेत्र देखें" })}
+            </Action>
+          </div>
+
+          <div className="mt-9 grid gap-4 lg:grid-cols-3">
+            {rolloutPhases.map((phase) => (
+              <div
+                key={phase.id}
+                className={`flex flex-col border p-6 ${
+                  phase.status === "active"
+                    ? "border-gold/60 bg-navy text-ivory"
+                    : "border-line bg-ivory/70 text-navy"
+                }`}
+              >
+                <span className={`text-[9px] font-bold uppercase tracking-[0.15em] ${phase.status === "active" ? "text-gold-soft" : "text-gold-dark"}`}>
+                  {pick(phase.window)}
+                </span>
+                <h3 className={`mt-3 font-display text-[1.45rem] leading-tight ${phase.status === "active" ? "text-ivory" : "text-navy"}`}>
+                  {pick(phase.title)}
+                </h3>
+                <p className={`mt-2.5 text-[0.8rem] leading-6 ${phase.status === "active" ? "text-ivory/70" : "text-muted"}`}>
+                  {pick(phase.summary)}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {geoRegions.slice(0, 4).map((region) => (
+              <Link
+                key={region.slug}
+                to={`/locations/${region.slug}`}
+                className="group flex items-center justify-between border border-line bg-white p-4 transition hover:border-gold"
+              >
+                <div>
+                  <p className="text-[8.5px] font-bold uppercase tracking-[0.13em] text-gold-dark">{pick(region.launchWindow)}</p>
+                  <p className="mt-1 font-display text-lg text-navy group-hover:text-maroon">{pick(region.name)}</p>
+                  <p className="text-[10px] text-muted">{pick(region.state)}</p>
+                </div>
+                <ArrowUpRight size={15} className="text-gold-dark transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+              </Link>
+            ))}
           </div>
         </div>
       </section>

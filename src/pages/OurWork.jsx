@@ -2,7 +2,8 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, BookOpenCheck, ShieldCheck } from "lucide-react";
 import { useLang } from "../lib/i18n";
-import { services, totalObjectives } from "../data/services";
+import { services } from "../data/services";
+import CharterExplorer from "../components/CharterExplorer";
 import { Action, InlineNotice, Ornament, PageHero, SectionHeading } from "../components/ui";
 import { Reveal } from "../components/Reveal";
 import ServiceIcon from "../components/ServiceIcon";
@@ -98,6 +99,9 @@ export default function OurWork() {
                         <span className="inline-flex items-center gap-1.5 bg-ivory px-2.5 py-1 text-[9px] font-semibold text-gold-dark">
                           <BookOpenCheck size={11} aria-hidden="true" />
                           {service.objectives.length} {pick({ en: "objectives", hi: "उद्देश्य" })}
+                          {service.objectives.length
+                            ? ` (#${String(service.objectives[0].globalNumber).padStart(2, "0")}–#${String(service.objectives[service.objectives.length - 1].globalNumber).padStart(2, "0")})`
+                            : ""}
                         </span>
                         <span className="inline-flex items-center gap-1.5 px-1 text-[9px] text-muted">
                           <ServiceIcon name={service.icon} size={12} /> {pick({ en: "Trust Deed service", hi: "ट्रस्ट डीड सेवा" })}
@@ -111,6 +115,10 @@ export default function OurWork() {
                 </article>
               </Reveal>
             ))}
+          </div>
+
+          <div className="mt-14">
+            <CharterExplorer />
           </div>
         </div>
       </section>

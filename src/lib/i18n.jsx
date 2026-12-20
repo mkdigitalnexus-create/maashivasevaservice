@@ -64,6 +64,7 @@ export const ui = {
   home: { en: "Home", hi: "मुख्य पृष्ठ" },
   about: { en: "About Us", hi: "हमारे बारे में" },
   ourWork: { en: "Our Work", hi: "हमारा कार्य" },
+  locations: { en: "Locations", hi: "सेवा क्षेत्र" },
   trustees: { en: "Our Trustees", hi: "हमारे ट्रस्टी" },
   activities: { en: "Activities", hi: "गतिविधियाँ" },
   gallery: { en: "Gallery", hi: "गैलरी" },
