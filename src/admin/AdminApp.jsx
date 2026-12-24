@@ -42,6 +42,7 @@ import {
 } from "lucide-react";
 import { Brand } from "../components/Brand";
 import { campaigns as publicCampaigns } from "../data/site";
+import { api } from "../services/api";
 import { clearDemonstrationData, getDonationIntents, getEnquiries, getVolunteers } from "../services/storage";
 import {
   seedCampaigns,
@@ -254,6 +255,8 @@ const statusStyle = {
   Archived: "border-slate-300 bg-slate-50 text-slate-600",
   "Demo intent": "border-gold-dark/30 bg-gold/10 text-gold-dark",
   "Reviewed (demo)": "border-emerald-700/25 bg-emerald-50 text-emerald-800",
+  Paid: "border-emerald-700/25 bg-emerald-50 text-emerald-800",
+  Verified: "border-emerald-700/25 bg-emerald-50 text-emerald-800",
 };
 
 function Status({ children, className = "" }) {
@@ -479,7 +482,7 @@ function Dashboard({ data, goto }) {
     { label: "Campaign records", value: data.campaigns.length, sub: "Planning previews and drafts", icon: Megaphone, accent: "text-gold-dark" },
     { label: "Gallery images", value: data.gallery.length, sub: "Local illustrative imagery", icon: Images, accent: "text-maroon" },
     { label: "Volunteer enquiries", value: data.volunteers.length, sub: "Includes browser demo submissions", icon: Users, accent: "text-navy" },
-    { label: "Donation records", value: data.donations.length, sub: "No money was transacted", icon: HandCoins, accent: "text-gold-dark" },
+    { label: "Donation records", value: data.donations.length, sub: `Total ₹${data.donations.reduce((s, r) => s + Number(r.amount || 0), 0).toLocaleString("en-IN")}`, icon: HandCoins, accent: "text-gold-dark" },
     { label: "Contact enquiries", value: data.enquiries.length, sub: "Demonstration + local entries", icon: MessageSquare, accent: "text-navy" },
   ];
   return (
@@ -899,12 +902,32 @@ export default function AdminApp() {
   const [seo, setSeo] = useState(seedSeo);
   const [volunteers, setVolunteers] = useState(() => [...readLocalVolunteers(), ...seedVolunteers]);
   const [enquiries, setEnquiries] = useState(() => [...readLocalEnquiries(), ...seedEnquiries]);
-  const [donations, setDonations] = useState(() => [...readLocalDonationIntents(), ...seedDonations]);
+  const [donations, setDonations] = useState(() => [...readLocalDonationIntents()]);
+  const [donationsLoading, setDonationsLoading] = useState(true);
   const [editor, setEditor] = useState(null);
   const [detail, setDetail] = useState(null);
   const [toast, setToast] = useState("");
 
   const activeModule = allModules.find((module) => module.id === active) || allModules[0];
+
+  const loadDonations = async (showToast = false) => {
+    setDonationsLoading(true);
+    try {
+      const res = await api.listDonations();
+      const liveRows = Array.isArray(res?.donations) ? res.donations : [];
+      setDonations([...liveRows, ...readLocalDonationIntents()]);
+      if (showToast) setToast(`Loaded ${liveRows.length} live donation record(s) from database.`);
+    } catch {
+      setDonations([...readLocalDonationIntents(), ...seedDonations]);
+      if (showToast) setToast("Database unreachable; showing local records.");
+    } finally {
+      setDonationsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadDonations(false);
+  }, []);
 
   useEffect(() => {
     document.title = `${activeModule.label} | Trust Administration — Demo`;
@@ -959,11 +982,22 @@ export default function AdminApp() {
     setToast(editor.item ? "Record updated in this demo session." : "Record added in this demo session.");
   };
 
-  const deleteRecord = (module, id) => {
+  const deleteRecord = async (module, id) => {
     const setters = { pages: setPages, services: setServices, campaigns: setCampaigns, gallery: setGallery, documents: setDocuments, trustees: setTrustees, volunteers: setVolunteers, enquiries: setEnquiries, donations: setDonations };
-    if (!window.confirm("Delete this demonstration record? This cannot be undone in this session.")) return;
+    if (!window.confirm("Delete this record? This cannot be undone.")) return;
+    if (module === "donations") {
+      const target = donations.find((d) => d.id === id);
+      if (target?.source === "razorpay") {
+        try {
+          await api.deleteDonation(id);
+        } catch {
+          setToast("Failed to delete donation from database.");
+          return;
+        }
+      }
+    }
     setters[module]?.((current) => current.filter((entry) => entry.id !== id));
-    setToast("Demonstration record deleted.");
+    setToast("Record deleted.");
   };
 
   const togglePageStatus = (id) => {
@@ -971,9 +1005,20 @@ export default function AdminApp() {
     setToast("Page publication status changed in this demo.");
   };
 
-  const setModuleStatus = (module, setter, id, values) => {
+  const setModuleStatus = async (module, setter, id, values) => {
+    if (module === "donations" && values?.status) {
+      const target = donations.find((d) => d.id === id);
+      if (target?.source === "razorpay") {
+        try {
+          await api.updateDonationStatus(id, values.status);
+        } catch {
+          setToast("Failed to update status in database.");
+          return;
+        }
+      }
+    }
     setter((current) => current.map((entry) => entry.id === id ? { ...entry, ...values, updated: today() } : entry));
-    setToast("Status updated in this demo session.");
+    setToast("Status updated.");
   };
 
   const pageActions = (row) => (
@@ -1107,31 +1152,76 @@ export default function AdminApp() {
       );
     }
     if (active === "donations") {
-      const demoAmount = donations.reduce((sum, row) => sum + Number(row.amount || 0), 0);
+      const liveDonations = donations.filter((row) => row.source === "razorpay");
+      const totalAmount = liveDonations.reduce((sum, row) => sum + Number(row.amount || 0), 0);
+      const receiptsMailed = liveDonations.filter((row) => row.receiptEmailSent).length;
       return (
         <div>
           <div className="border-b border-line bg-white px-4 pb-4 pt-5 sm:px-6 lg:px-8">
             <div className="grid gap-3 sm:grid-cols-3">
-              <div className="border border-line bg-[#f7f5ef] p-3"><p className="text-[8px] font-bold uppercase tracking-[0.1em] text-slate-400">Demonstration intents</p><p className="mt-1 font-sans text-xl font-semibold text-navy">{donations.length}</p><p className="text-[8px] text-slate-400">Records in session</p></div>
-              <div className="border border-line bg-[#f7f5ef] p-3"><p className="text-[8px] font-bold uppercase tracking-[0.1em] text-slate-400">Demo amount (not transacted)</p><p className="mt-1 font-sans text-xl font-semibold text-navy">₹{demoAmount.toLocaleString("en-IN")}</p><p className="text-[8px] text-slate-400">No payment was collected</p></div>
-              <div className="border border-line bg-[#f7f5ef] p-3"><p className="text-[8px] font-bold uppercase tracking-[0.1em] text-slate-400">Official receipts</p><p className="mt-1 font-sans text-xl font-semibold text-navy">0</p><p className="text-[8px] text-slate-400">Receipt system not implemented</p></div>
+              <div className="border border-line bg-[#f7f5ef] p-3">
+                <p className="text-[8px] font-bold uppercase tracking-[0.1em] text-slate-400">Verified Razorpay Donations</p>
+                <p className="mt-1 font-sans text-xl font-semibold text-navy">{donationsLoading ? "…" : liveDonations.length}</p>
+                <p className="text-[8px] text-slate-400">Stored in MongoDB</p>
+              </div>
+              <div className="border border-line bg-[#f7f5ef] p-3">
+                <p className="text-[8px] font-bold uppercase tracking-[0.1em] text-slate-400">Total Amount Received</p>
+                <p className="mt-1 font-sans text-xl font-semibold text-navy">₹{totalAmount.toLocaleString("en-IN")}</p>
+                <p className="text-[8px] text-slate-400">Minimum ₹11 accepted</p>
+              </div>
+              <div className="border border-line bg-[#f7f5ef] p-3">
+                <p className="text-[8px] font-bold uppercase tracking-[0.1em] text-slate-400">Receipt Emails Sent (₹10,000+)</p>
+                <p className="mt-1 font-sans text-xl font-semibold text-navy">{receiptsMailed}</p>
+                <p className="text-[8px] text-slate-400">Auto-emailed only for ₹10k+</p>
+              </div>
             </div>
           </div>
           <TableModule
-            eyebrow="Financial governance"
+            eyebrow="Financial governance · Live MongoDB Ledger"
             title="Donation records"
-            description="Demonstration intents only. This module is not a payment ledger and must not be used to issue receipts or claim received funds."
+            description="All verified Razorpay transactions saved in MongoDB with Transaction ID, donor contact details, purpose, amount and ₹10,000+ receipt email status."
+            action={<AdminButton variant="ghost" icon={RefreshCw} onClick={() => loadDonations(true)}>Refresh DB</AdminButton>}
             rows={donations}
-            searchFields={["donor", "purpose", "status", "payment", "source"]}
-            filters={["Demo intent", "Reviewed (demo)"]}
-            notice
+            searchFields={["donor", "donorName", "email", "phone", "transactionId", "razorpayOrderId", "receiptNumber", "purpose", "status"]}
+            filters={["Paid", "Verified", "Demo intent"]}
+            notice={false}
             columns={[
-              { label: "Record", render: (row) => <div><p className="text-[10px] font-semibold text-navy">{row.donor}</p><p className="text-[8px] text-slate-400">{row.date} {row.source === "browser-demo" ? "· local demo" : ""}</p></div> },
+              {
+                label: "Donor",
+                render: (row) => (
+                  <div>
+                    <p className="text-[10px] font-semibold text-navy">{row.donorName || row.donor}</p>
+                    <p className="text-[8px] text-slate-400">{row.email || "—"} {row.phone ? `· ${row.phone}` : ""}</p>
+                    <p className="text-[8px] text-slate-400">{row.city ? `${row.city} · ` : ""}{row.date}</p>
+                  </div>
+                ),
+              },
+              {
+                label: "Transaction & Receipt",
+                render: (row) => (
+                  <div>
+                    <p className="font-mono text-[9px] font-semibold text-navy">{row.transactionId || "—"}</p>
+                    <p className="font-mono text-[8px] text-slate-400">{row.receiptNumber || row.razorpayOrderId || "Demo"}</p>
+                  </div>
+                ),
+              },
               { label: "Purpose", render: (row) => <span className="text-[9px] text-slate-500">{row.purpose}</span> },
               { label: "Amount", render: (row) => <span className="font-semibold text-navy">₹{Number(row.amount).toLocaleString("en-IN")}</span> },
-              { label: "Payment", render: (row) => <span className="text-[9px] text-maroon">{row.payment}</span> },
+              {
+                label: "Receipt Email",
+                render: (row) =>
+                  row.source !== "razorpay" ? (
+                    <span className="text-[9px] text-slate-400">—</span>
+                  ) : row.receiptEmailSent ? (
+                    <span className="inline-flex border border-emerald-700/25 bg-emerald-50 px-2 py-0.5 text-[8.5px] font-bold uppercase text-emerald-800">Emailed</span>
+                  ) : row.receiptEligible ? (
+                    <span className="inline-flex border border-amber-700/25 bg-amber-50 px-2 py-0.5 text-[8.5px] font-bold uppercase text-amber-800">Email pending</span>
+                  ) : (
+                    <span className="text-[8.5px] text-slate-400">Not mailed (&lt; ₹10k)</span>
+                  ),
+              },
               { label: "Status", render: (row) => <Status>{row.status}</Status> },
-              { label: "Actions", render: (row) => <div className="flex justify-end gap-1"><IconButton label="Review donation intent" icon={EyeIcon} onClick={() => setDetail({ title: "Donation intent (demo)", record: row })} /><IconButton label="Mark reviewed" icon={Check} onClick={() => setModuleStatus("donations", setDonations, row.id, { status: "Reviewed (demo)" })} /><IconButton label="Delete record" icon={Trash2} danger onClick={() => deleteRecord("donations", row.id)} /></div> },
+              { label: "Actions", render: (row) => <div className="flex justify-end gap-1"><IconButton label="View donation details" icon={EyeIcon} onClick={() => setDetail({ title: `Donation · ${row.transactionId || row.donor}`, record: row })} /><IconButton label="Mark verified" icon={Check} onClick={() => setModuleStatus("donations", setDonations, row.id, { status: "Verified" })} /><IconButton label="Delete record" icon={Trash2} danger onClick={() => deleteRecord("donations", row.id)} /></div> },
             ]}
           />
         </div>

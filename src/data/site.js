@@ -566,29 +566,29 @@ export const donationPurposes = [
     id: "meals",
     icon: "Utensils",
     title: { en: "Share a warm meal", hi: "गर्म भोजन साझा करें" },
-    text: { en: "Suggested support toward planned community meals and food distribution.", hi: "नियोजित सामुदायिक भोजन एवं खाद्य वितरण के लिए प्रस्तावित सहयोग।" },
-    amounts: [501, 1100, 2100],
+    text: { en: "Support community meals, bhandaras and essential relief for families in need.", hi: "जरूरतमंद परिवारों के लिए सामुदायिक भोजन, भंडारे और आवश्यक सामग्री सहयोग।" },
+    amounts: [11, 101, 501, 1100, 5100, 10000],
   },
   {
     id: "education",
     icon: "BookOpen",
     title: { en: "Support a school kit", hi: "स्कूल किट का सहयोग" },
-    text: { en: "Suggested support toward books, stationery and school essentials.", hi: "पुस्तकों, स्टेशनरी और स्कूल की आवश्यक वस्तुओं के लिए प्रस्तावित सहयोग।" },
-    amounts: [501, 1001, 2100],
+    text: { en: "Support books, notebooks, uniforms and educational scholarships for children.", hi: "बच्चों के लिए पुस्तकें, कॉपी, स्कूल ड्रेस और छात्रवृत्ति सहयोग।" },
+    amounts: [11, 101, 501, 1100, 5100, 10000],
   },
   {
     id: "health",
     icon: "Stethoscope",
     title: { en: "Strengthen health support", hi: "स्वास्थ्य सहयोग मजबूत करें" },
-    text: { en: "Suggested support toward planned camps, medicines and patient transport.", hi: "नियोजित शिविरों, दवाइयों और मरीज परिवहन के लिए प्रस्तावित सहयोग।" },
-    amounts: [1001, 2100, 5100],
+    text: { en: "Support medical check-up camps, essential medicines and patient ambulance help.", hi: "स्वास्थ्य शिविरों, दवाइयों और मरीज परिवहन व एंबुलेंस सहायता के लिए सहयोग।" },
+    amounts: [11, 251, 1001, 2100, 5100, 10000],
   },
   {
     id: "last-rites",
     icon: "Flame",
     title: { en: "Protect dignity in farewell", hi: "विदाई में गरिमा की रक्षा" },
-    text: { en: "Suggested support toward shrouds, funeral materials and family assistance, subject to procedure.", hi: "कफन, अंतिम संस्कार सामग्री और परिवार सहायता के लिए प्रस्तावित सहयोग, प्रक्रिया के अधीन।" },
-    amounts: [1100, 2100, 5100],
+    text: { en: "Support free kafan, funeral materials and dignified last rites, subject to legal procedure.", hi: "निःशुल्क कफन, अंतिम संस्कार सामग्री और सम्मानजनक विदाई सहयोग, प्रक्रिया के अधीन।" },
+    amounts: [11, 251, 1100, 2100, 5100, 10000],
   },
 ];
 
@@ -617,8 +617,8 @@ export const faqs = [
   {
     q: { en: "Can I donate online right now?", hi: "क्या मैं अभी ऑनलाइन दान कर सकता/सकती हूँ?" },
     a: {
-      en: "No live payment is enabled yet. Bank details, UPI information, QR codes and payment gateway credentials have not been verified or published. The donation interface explains how a future, transparent payment flow will work. No payment should be sent using details from this demonstration website.",
-      hi: "अभी कोई लाइव भुगतान सक्रिय नहीं है। बैंक विवरण, UPI जानकारी, QR कोड और भुगतान गेटवे क्रेडेंशियल सत्यापित या प्रकाशित नहीं हैं। दान इंटरफ़ेस बताता है कि भविष्य में पारदर्शी भुगतान प्रक्रिया कैसे काम करेगी। इस प्रदर्शन वेबसाइट की जानकारी से कोई भुगतान न भेजें।",
+      en: "Yes. Online donations starting from ₹11 are processed securely through Razorpay (UPI, Cards, Netbanking). Every verified transaction is saved in our Trust ledger with its Transaction ID. Official donation receipt emails are sent automatically for contributions of ₹10,000 or more.",
+      hi: "हाँ। ₹11 से शुरू होकर कोई भी राशि Razorpay (UPI, कार्ड, नेटबैंकिंग) के माध्यम से सुरक्षित रूप से दान की जा सकती है। प्रत्येक सत्यापित लेन-देन ट्रांज़ैक्शन आईडी के साथ ट्रस्ट अभिलेख में सहेजा जाता है। ₹10,000 या अधिक के दान पर आधिकारिक रसीद ईमेल द्वारा भेजी जाती है।",
     },
   },
   {
@@ -750,16 +750,16 @@ export const transparencyDocs = [
 
 export const donationTerms = [
   {
-    en: "This is a demonstration donation interface. No payment gateway, bank account, UPI ID, QR code or financial credential has been published or verified.",
-    hi: "यह प्रदर्शनात्मक दान इंटरफ़ेस है। कोई भुगतान गेटवे, बैंक खाता, UPI आईडी, QR कोड या वित्तीय क्रेडेंशियल प्रकाशित या सत्यापित नहीं किया गया है।",
+    en: "Minimum online contribution is ₹11. You may donate any amount from ₹11 upwards securely via Razorpay.",
+    hi: "ऑनलाइन न्यूनतम सहयोग राशि ₹11 है। आप Razorpay के माध्यम से ₹11 या उससे अधिक की कोई भी राशि सुरक्षित रूप से दान कर सकते हैं।",
   },
   {
-    en: "No amount entered here will be charged. Submitting the form does not create a donation, receipt or tax benefit. The acknowledgement shown is a demonstration only.",
-    hi: "यहाँ दर्ज कोई राशि नहीं ली जाएगी। फॉर्म जमा करने से दान, रसीद या कर लाभ उत्पन्न नहीं होता। दिखाई गई पावती केवल प्रदर्शन है।",
+    en: "Official donation receipt emails are sent automatically only for contributions of ₹10,000 or more. Contributions under ₹10,000 are recorded in the Trust ledger with Transaction ID without sending a receipt email.",
+    hi: "आधिकारिक दान रसीद ईमेल द्वारा केवल ₹10,000 या उससे अधिक के योगदान पर भेजी जाती है। ₹10,000 से कम की राशियाँ बिना ईमेल रसीद के ट्रांज़ैक्शन आईडी सहित ट्रस्ट अभिलेख में सहेजी जाती हैं।",
   },
   {
-    en: "The Trust does not claim 80G, 12AB, FCRA or any other tax or foreign-contribution approval. Tax benefits are not currently promised or generated.",
-    hi: "ट्रस्ट 80G, 12AB, FCRA या किसी अन्य कर अथवा विदेशी अंशदान स्वीकृति का दावा नहीं करता। कर लाभ अभी न दिए जा रहे हैं और न उत्पन्न होते हैं।",
+    en: "The Trust does not claim 80G, 12AB, FCRA or any other unverified tax approval unless officially published on the Transparency page.",
+    hi: "पारदर्शिता पृष्ठ पर आधिकारिक प्रकाशन के बिना ट्रस्ट किसी असत्यापित 80G, 12AB या FCRA कर छूट का दावा नहीं करता।",
   },
   {
     en: "Foreign contributions must not be offered through this website. The Trust will not solicit or accept them without the necessary FCRA registration or prior permission.",

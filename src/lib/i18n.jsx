@@ -199,7 +199,7 @@ export const ui = {
   interestsRequired: { en: "Please select at least one area of interest.", hi: "कृपया रुचि का कम से कम एक क्षेत्र चुनें।" },
   availabilityRequired: { en: "Please select your availability.", hi: "कृपया अपनी उपलब्धता चुनें।" },
   amountRequired: { en: "Please enter a contribution amount.", hi: "कृपया सहयोग राशि दर्ज करें।" },
-  amountInvalid: { en: "Please enter an amount of ₹100 or more.", hi: "कृपया ₹100 या अधिक की राशि दर्ज करें।" },
+  amountInvalid: { en: "Please enter an amount of ₹11 or more.", hi: "कृपया ₹11 या अधिक की राशि दर्ज करें।" },
   termsRequired: { en: "Please confirm that you have read the donation terms.", hi: "कृपया पुष्टि करें कि आपने दान की शर्तें पढ़ ली हैं।" },
   consentRequired: { en: "Please provide your consent to submit this form.", hi: "कृपया यह फॉर्म जमा करने के लिए सहमति दें।" },
   fixErrors: { en: "Please review the highlighted fields.", hi: "कृपया चिह्नित फ़ील्ड की जाँच करें।" },

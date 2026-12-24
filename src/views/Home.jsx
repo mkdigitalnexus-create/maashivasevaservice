@@ -785,9 +785,9 @@ export default function Home() {
                   );
                 })}
               </div>
-              <div className="relative mt-4 flex items-center gap-2 border-t border-ivory/15 pt-4 text-[9px] text-ivory/40">
+              <div className="relative mt-4 flex items-center gap-2 border-t border-ivory/15 pt-4 text-[9px] text-ivory/50">
                 <ReceiptText size={11} aria-hidden="true" />
-                {pick({ en: "No live payment or donation record system is connected.", hi: "कोई लाइव भुगतान या दान अभिलेख प्रणाली जुड़ी नहीं है।" })}
+                {pick({ en: "Verified Razorpay donations (min ₹11) recorded in Trust ledger · Receipt email on ₹10,000+", hi: "Razorpay द्वारा सत्यापित दान (न्यूनतम ₹11) ट्रस्ट अभिलेख में दर्ज · ₹10,000+ पर ईमेल रसीद" })}
               </div>
             </div>
           </Reveal>
@@ -825,8 +825,8 @@ export default function Home() {
               {t("joinVolunteer")}
             </Action>
           </div>
-          <p className="mt-5 text-[9px] uppercase tracking-[0.12em] text-ivory/30">
-            {pick({ en: "Donation processing is not yet live · No payment is collected", hi: "दान प्रक्रिया अभी सक्रिय नहीं · कोई भुगतान नहीं लिया जा रहा" })}
+          <p className="mt-5 text-[9px] uppercase tracking-[0.12em] text-ivory/45">
+            {pick({ en: "Razorpay Secure Giving · Min ₹11 · Official email receipt on ₹10,000+", hi: "Razorpay सुरक्षित दान · न्यूनतम ₹11 · ₹10,000+ पर आधिकारिक ईमेल रसीद" })}
           </p>
         </div>
       </section>

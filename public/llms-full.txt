@@ -122,7 +122,7 @@ The registered office is at C/o Shri Jagdish Prasad Yadav, Gaddopur, Faizabad, A
 The Trust Deed sets out seven service areas: poor and needy assistance; dignified last rites; education and child welfare; healthcare; women and girl-child welfare; social and public welfare; and environment and cleanliness. Thirty specific objectives are summarised across our service pages.
 
 ### Can I donate online right now?
-No live payment is enabled yet. Bank details, UPI information, QR codes and payment gateway credentials have not been verified or published. The donation interface explains how a future, transparent payment flow will work. No payment should be sent using details from this demonstration website.
+Yes. Online donations starting from ₹11 are processed securely through Razorpay (UPI, Cards, Netbanking). Every verified transaction is saved in our Trust ledger with its Transaction ID. Official donation receipt emails are sent automatically for contributions of ₹10,000 or more.
 
 ### Does the Trust offer 80G tax exemption?
 No 80G, 12AB, FCRA, CSR-1 or other registration is claimed as approved on this website. The Trust can apply for applicable registrations where eligible and has committed to complying with relevant requirements. Verified documents will be published only after approval.

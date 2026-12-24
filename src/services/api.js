@@ -1,6 +1,5 @@
-// API integration scaffold for a future Express.js + MongoDB backend.
-// These functions deliberately use the browser-only demo store for now and
-// must not be presented as live database persistence.
+// API integration layer for Maa Shiva Sewa Sansthan Trust.
+// Donations use live Next.js App Router API endpoints backed by Razorpay + MongoDB + SMTP.
 
 import {
   getDonationIntents,
@@ -21,50 +20,81 @@ const demoRequest = (handler) =>
       } catch (error) {
         reject(error);
       }
-    }, 450);
+    }, 350);
   });
+
+async function jsonFetch(url, options = {}) {
+  const res = await fetch(url, {
+    headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+    ...options,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data?.error || `Request failed (${res.status})`);
+  }
+  return data;
+}
 
 export const api = {
   baseUrl: API_BASE_URL,
-  isBackendConnected: false,
+  isBackendConnected: true,
 
-  // Future: POST /api/volunteers
+  // Live Razorpay order creation -> POST /api/donations/create-order
+  createDonationOrder(payload) {
+    return jsonFetch("/api/donations/create-order", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  // Live Razorpay signature verification, MongoDB persistence & conditional 10K+ receipt email
+  verifyDonationPayment(payload) {
+    return jsonFetch("/api/donations/verify", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  // List verified donations from MongoDB -> GET /api/donations
+  listDonations() {
+    return jsonFetch("/api/donations", { cache: "no-store" });
+  },
+
+  updateDonationStatus(id, status) {
+    return jsonFetch("/api/donations", {
+      method: "PATCH",
+      body: JSON.stringify({ id, status }),
+    });
+  },
+
+  deleteDonation(id) {
+    return jsonFetch(`/api/donations?id=${encodeURIComponent(id)}`, {
+      method: "DELETE",
+    });
+  },
+
+  // Legacy demo fallbacks for volunteer / enquiry forms
   submitVolunteer(entry) {
     return demoRequest(() => saveVolunteer(entry));
   },
 
-  // Future: GET /api/volunteers
   listVolunteers() {
     return demoRequest(() => getVolunteers());
   },
 
-  // Future: POST /api/enquiries
   submitEnquiry(entry) {
     return demoRequest(() => saveEnquiry(entry));
   },
 
-  // Future: GET /api/enquiries
   listEnquiries() {
     return demoRequest(() => getEnquiries());
   },
 
-  // Future: POST /api/donations/intent
   submitDonationIntent(entry) {
     return demoRequest(() => saveDonationIntent(entry));
   },
 
-  // Future: GET /api/donations
   listDonationIntents() {
     return demoRequest(() => getDonationIntents());
   },
-
-  // Future equivalents for the admin dashboard:
-  // GET/POST/PATCH/DELETE /api/pages
-  // GET/POST/PATCH/DELETE /api/campaigns
-  // GET/POST/PATCH/DELETE /api/gallery
-  // GET/POST/PATCH/DELETE /api/documents
-  // GET/POST/PATCH/DELETE /api/trustees
-  // GET/PUT /api/seo
-  // GET/PUT /api/settings
-  // POST /api/uploads (multipart, authenticated)
 };
