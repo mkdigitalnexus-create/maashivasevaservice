@@ -1,5 +1,7 @@
+"use client";
+
 import React from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { ArrowRight, CalendarDays, MapPin } from "lucide-react";
 import { useLang } from "../lib/i18n";
 
@@ -7,7 +9,7 @@ export default function CampaignCard({ campaign, className = "" }) {
   const { t, pick } = useLang();
   return (
     <article className={`group flex h-full flex-col overflow-hidden border border-line bg-white transition duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_24px_60px_-42px_rgba(11,29,77,0.5)] ${className}`}>
-      <Link to={`/activities/${campaign.slug}`} className="relative block aspect-[16/10] overflow-hidden bg-navy/10">
+      <Link href={`/activities/${campaign.slug}`} className="relative block aspect-[16/10] overflow-hidden bg-navy/10">
         <img
           src={campaign.image}
           alt={campaign.imageAlt}
@@ -35,12 +37,12 @@ export default function CampaignCard({ campaign, className = "" }) {
           </span>
         </div>
         <h3 className="mt-3 font-display text-[1.45rem] leading-[1.14] text-navy">
-          <Link to={`/activities/${campaign.slug}`} className="transition hover:text-maroon">
+          <Link href={`/activities/${campaign.slug}`} className="transition hover:text-maroon">
             {pick(campaign.title)}
           </Link>
         </h3>
         <p className="mt-3 line-clamp-3 text-[0.81rem] leading-6 text-muted">{pick(campaign.excerpt)}</p>
-        <Link to={`/activities/${campaign.slug}`} className="link-arrow mt-auto pt-5">
+        <Link href={`/activities/${campaign.slug}`} className="link-arrow mt-auto pt-5">
           {t("viewDetails")} <ArrowRight size={13} aria-hidden="true" />
         </Link>
       </div>

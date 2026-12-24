@@ -1,5 +1,7 @@
 import React from "react";
 import {
+  Accessibility,
+  Baby,
   BadgeCheck,
   BookOpen,
   Flame,
@@ -7,7 +9,9 @@ import {
   HandHeart,
   Heart,
   HeartHandshake,
+  Home,
   Landmark,
+  LifeBuoy,
   ReceiptText,
   Scale,
   ShieldCheck,
@@ -20,6 +24,8 @@ import {
 } from "lucide-react";
 
 const icons = {
+  Accessibility,
+  Baby,
   BadgeCheck,
   BookOpen,
   Flame,
@@ -27,7 +33,9 @@ const icons = {
   HandHeart,
   Heart,
   HeartHandshake,
+  Home,
   Landmark,
+  LifeBuoy,
   ReceiptText,
   Scale,
   ShieldCheck,

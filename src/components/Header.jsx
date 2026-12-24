@@ -1,5 +1,8 @@
+"use client";
+
 import React, { useEffect, useRef, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
@@ -71,7 +74,7 @@ function WorkDropdown({ onNavigate }) {
       onMouseLeave={() => setOpen(false)}
     >
       <div className="flex items-center gap-1">
-        <Link to="/our-work" className="nav-link">
+        <Link href="/our-work" className="nav-link">
           {t("ourWork")}
         </Link>
         <button
@@ -107,7 +110,7 @@ function WorkDropdown({ onNavigate }) {
                 <p className="mt-0.5 font-display text-lg text-navy">{t("ourServices")}</p>
               </div>
               <Link
-                to="/our-work"
+                href="/our-work"
                 onClick={() => {
                   setOpen(false);
                   onNavigate?.();
@@ -121,7 +124,7 @@ function WorkDropdown({ onNavigate }) {
               {services.map((service) => (
                 <Link
                   key={service.slug}
-                  to={`/our-work/${service.slug}`}
+                  href={`/our-work/${service.slug}`}
                   onClick={() => {
                     setOpen(false);
                     onNavigate?.();
@@ -142,7 +145,7 @@ function WorkDropdown({ onNavigate }) {
             </div>
             <div className="flex items-center justify-between border-t border-line bg-ivory/60 px-6 py-3">
               <Link
-                to="/locations"
+                href="/locations"
                 onClick={() => {
                   setOpen(false);
                   onNavigate?.();
@@ -153,7 +156,7 @@ function WorkDropdown({ onNavigate }) {
                 {pick({ en: "Ayodhya, UP & Expansion Hubs", hi: "अयोध्या, उ.प्र. एवं सेवा विस्तार केंद्र" })}
               </Link>
               <Link
-                to="/donate"
+                href="/donate"
                 onClick={() => {
                   setOpen(false);
                   onNavigate?.();
@@ -172,7 +175,7 @@ function WorkDropdown({ onNavigate }) {
 
 export default function Header() {
   const { t, pick } = useLang();
-  const location = useLocation();
+  const pathname = usePathname() || "/";
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileWorkOpen, setMobileWorkOpen] = useState(false);
@@ -200,7 +203,7 @@ export default function Header() {
   useEffect(() => {
     setMobileOpen(false);
     setMobileWorkOpen(false);
-  }, [location.pathname]);
+  }, [pathname]);
 
   useEffect(() => {
     if (!mobileOpen) return undefined;
@@ -228,7 +231,7 @@ export default function Header() {
               {t("est")}
             </p>
             <Link
-              to="/locations/ayodhya-faizabad"
+              href="/locations/ayodhya-faizabad"
               className="hidden items-center gap-1.5 transition hover:text-gold-soft sm:flex"
             >
               <MapPin size={10} className="text-gold" aria-hidden="true" />
@@ -244,22 +247,27 @@ export default function Header() {
           <div className={`container-page flex items-center justify-between gap-4 transition-all duration-300 ${scrolled ? "h-[68px]" : "h-[82px]"}`}>
             <Brand compact={scrolled} />
             <nav className="hidden items-center gap-6 xl:flex" aria-label="Main navigation">
-              {primaryNav.map((item) =>
-                item.work ? (
-                  <WorkDropdown key="work" />
-                ) : (
-                  <NavLink key={item.to} to={item.to} end={item.end} className="nav-link">
+              {primaryNav.map((item) => {
+                if (item.work) return <WorkDropdown key="work" />;
+                const isActive = item.end ? pathname === item.to : pathname === item.to || pathname.startsWith(`${item.to}/`);
+                return (
+                  <Link
+                    key={item.to}
+                    href={item.to}
+                    aria-current={isActive ? "page" : undefined}
+                    className="nav-link"
+                  >
                     {t(item.key)}
-                  </NavLink>
-                )
-              )}
+                  </Link>
+                );
+              })}
             </nav>
             <div className="flex shrink-0 items-center gap-2.5">
               <div className="hidden sm:block">
                 <LanguageSwitch />
               </div>
               <Link
-                to="/donate"
+                href="/donate"
                 className="btn btn-gold !hidden !min-h-[42px] !px-4 sm:!inline-flex"
               >
                 {t("donate")}
@@ -347,7 +355,7 @@ export default function Header() {
                               {services.map((service) => (
                                 <li key={service.slug}>
                                   <Link
-                                    to={`/our-work/${service.slug}`}
+                                    href={`/our-work/${service.slug}`}
                                     onClick={() => setMobileOpen(false)}
                                     className="flex items-start gap-3 border-b border-ivory/7 px-3 py-3 text-[0.78rem] leading-5 text-ivory/70 transition hover:text-gold"
                                   >
@@ -362,28 +370,26 @@ export default function Header() {
                       </li>
                     ) : (
                       <li key={item.to}>
-                        <NavLink
-                          to={item.to}
-                          end={item.end}
+                        <Link
+                          href={item.to}
                           onClick={() => setMobileOpen(false)}
-                          className={({ isActive }) =>
-                            `flex items-center justify-between border-b border-ivory/10 py-3.5 font-display text-[1.3rem] transition ${
-                              isActive ? "text-gold" : "text-ivory hover:text-gold"
-                            }`
-                          }
+                          aria-current={(item.end ? pathname === item.to : pathname === item.to || pathname.startsWith(`${item.to}/`)) ? "page" : undefined}
+                          className={`flex items-center justify-between border-b border-ivory/10 py-3.5 font-display text-[1.3rem] transition ${
+                            (item.end ? pathname === item.to : pathname === item.to || pathname.startsWith(`${item.to}/`)) ? "text-gold" : "text-ivory hover:text-gold"
+                          }`}
                         >
                           {t(item.key)}
                           <ArrowRight size={15} className="text-gold/60" aria-hidden="true" />
-                        </NavLink>
+                        </Link>
                       </li>
                     )
                   )}
                 </ul>
                 <div className="mt-5 grid gap-2">
-                  <Link to="/donate" onClick={() => setMobileOpen(false)} className="btn btn-gold w-full">
+                  <Link href="/donate" onClick={() => setMobileOpen(false)} className="btn btn-gold w-full">
                     {t("donate")} <Heart size={14} />
                   </Link>
-                  <Link to="/volunteer" onClick={() => setMobileOpen(false)} className="btn btn-outline-light w-full">
+                  <Link href="/volunteer" onClick={() => setMobileOpen(false)} className="btn btn-outline-light w-full">
                     {t("volunteer")}
                   </Link>
                 </div>

@@ -1,5 +1,7 @@
+"use client";
+
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ChevronDown, ChevronUp, Layers3, ShieldAlert } from "lucide-react";
 import { useLang } from "../lib/i18n";
@@ -55,7 +57,7 @@ export default function CharterExplorer({ className = "" }) {
                   <h4 className="font-display text-[1.1rem] text-ivory">{pick(srv.title)}</h4>
                 </div>
                 <Link
-                  to={`/our-work/${srv.slug}`}
+                  href={`/our-work/${srv.slug}`}
                   className="text-[9px] font-bold uppercase tracking-[0.12em] text-gold-soft hover:text-gold"
                 >
                   {pick({ en: "Details", hi: "विवरण" })} →
@@ -224,7 +226,7 @@ export default function CharterExplorer({ className = "" }) {
                 </span>
               </div>
 
-              <Link to={`/our-work/${activeService.slug}`} className="btn btn-navy !min-h-[40px] !px-5">
+              <Link href={`/our-work/${activeService.slug}`} className="btn btn-navy !min-h-[40px] !px-5">
                 {pick({ en: "Explore this service", hi: "इस सेवा को विस्तार से देखें" })}
                 <ArrowRight size={13} aria-hidden="true" />
               </Link>

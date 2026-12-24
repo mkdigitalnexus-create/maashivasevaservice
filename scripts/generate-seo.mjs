@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { DOMAIN, ORGANIZATION_ADDRESS, SITE_NAME, SITE_NAME_HI } from "../src/data/seoConfig.js";
 import { services, allObjectives } from "../src/data/services.js";
+import { serviceDepartments } from "../src/data/departments.js";
 import { geoRegions, rolloutPhases } from "../src/data/geoExpansion.js";
 import { campaigns, faqs } from "../src/data/site.js";
 
@@ -141,6 +142,9 @@ function buildLlmsTxt() {
 ## 7 Core Service Pillars (Covering 30 Objectives)
 ${services.map((s) => `- [${s.number}. ${s.title.en} (${s.title.hi})](${DOMAIN}/our-work/${s.slug}): ${s.short.en}`).join("\n")}
 
+## 12 Main Service Departments (12 मुख्य सेवा विभाग)
+${serviceDepartments.map((d) => `- **${d.number}. ${d.title.en} (${d.title.hi})** [${d.status === "active" ? "Active Seva" : "Registered Object"}]: ${d.summary.en}`).join("\n")}
+
 ## Active Launch Regions (Phase 1)
 ${activeRegions.map((r) => `- [${r.name.en} (${r.state.en})](${DOMAIN}/locations/${r.slug}): ${r.aeoSummary.en}`).join("\n")}
 
@@ -180,6 +184,11 @@ Maa Shiva Sewa Sansthan Trust is a public charitable and non-profit trust establ
 
 ## 2. All 30 Major Areas of Social Service (समाज सेवा के 30 प्रमुख कार्यक्षेत्र)
 ${allObjectives.map((o) => `${String(o.globalNumber).padStart(2, "0")}. [${o.serviceTitle.en}] ${o.en} | ${o.hi}`).join("\n")}
+
+---
+
+## 2B. 12 Main Service Departments (ट्रस्ट के 12 मुख्य सेवा विभाग)
+${serviceDepartments.map((d) => `${d.number}. ${d.title.en} / ${d.title.hi} (${d.status === "active" ? "Active" : "Registered Mandate"}) — ${d.summary.en}`).join("\n")}
 
 ---
 

@@ -1,5 +1,7 @@
+"use client";
+
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { useLang } from "../lib/i18n";
 
 export function Brand({ dark = false, compact = false, linked = true, className = "" }) {
@@ -52,7 +54,7 @@ export function Brand({ dark = false, compact = false, linked = true, className 
   if (!linked) return inner;
   return (
     <Link
-      to="/"
+      href="/"
       className="inline-flex shrink-0 items-center rounded-sm focus-visible:outline-offset-4"
       aria-label={`${t("trustName")} — ${t("home")}`}
     >

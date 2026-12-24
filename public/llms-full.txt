@@ -1,7 +1,7 @@
 # Maa Shiva Sewa Sansthan Trust (माँ शिवा सेवा संस्थान ट्रस्ट) — Complete AEO / GEO / AIO Reference
 
 Domain: https://maasevatrust.org
-Updated: 2026-12-20
+Updated: 2026-12-24
 Registered Office: C/o Shri Jagdish Prasad Yadav, Gaddopur, Faizabad, Ayodhya, Uttar Pradesh - 224001, IN
 Motto: Sewa Paramo Dharma (सेवा परमो धर्मः) — Serving Humanity Is Our Greatest Duty.
 
@@ -46,6 +46,22 @@ Maa Shiva Sewa Sansthan Trust is a public charitable and non-profit trust establ
 28. [Environment & Cleanliness] Run cleanliness campaigns in public places, schools, rural and urban neighbourhoods. | स्वच्छता अभियान।
 29. [Environment & Cleanliness] Support water conservation, rainwater harvesting and drinking water arrangements. | जल संरक्षण एवं पेयजल व्यवस्था।
 30. [Environment & Cleanliness] Support gau seva (cow care) and food, water and treatment for animals and birds. | गौसेवा एवं पशु-पक्षियों की देखभाल।
+
+---
+
+## 2B. 12 Main Service Departments (ट्रस्ट के 12 मुख्य सेवा विभाग)
+01. Poor Assistance / गरीब सहायता (Active) — Financial aid, clothing, blankets and essential support for families in hardship.
+02. Last Rites Service / अंतिम संस्कार सेवा (Active) — Dignified cremation of unclaimed bodies with police coordination & free kafan/funeral support.
+03. Food Service / भोजन सेवा (Active) — Nutritious community meals and bhandara distribution for hungry and needy individuals.
+04. Education Service / शिक्षा सेवा (Registered Mandate) — Free education access, books, notebooks, school uniforms and student scholarships.
+05. Healthcare Service / स्वास्थ्य सेवा (Registered Mandate) — Free medical camps, blood donation drives, essential medicines and ambulance support.
+06. Child Welfare / बाल कल्याण (Registered Mandate) — Educational care, nutrition and all-round protection for orphaned and vulnerable children.
+07. Women Welfare / महिला कल्याण (Registered Mandate) — Employment skill training, financial assistance, girl education and safety awareness.
+08. Divyang Service / दिव्यांग सेवा (Registered Mandate) — Dignified support, mobility assistance and daily care for differently-abled individuals.
+09. Gau & Animal Service / गौ एवं पशु सेवा (Active) — Cow care, fodder, drinking water and medical treatment for stray animals and birds.
+10. Environment Service / पर्यावरण सेवा (Registered Mandate) — Tree plantation drives, neighbourhood cleanliness and water conservation programmes.
+11. Elderly Assistance / वृद्ध सहायता (Registered Mandate) — Care, winter shawls, companionship and support for senior citizens and old-age homes.
+12. Disaster Relief / आपदा राहत (Registered Mandate) — Coordinated emergency aid for families affected by floods, fires, earthquakes and crises.
 
 ---
 

@@ -1,6 +1,7 @@
-import React, { useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
-import gsap from "gsap";
+"use client";
+
+import React, { useRef } from "react";
+import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, Keyboard, Pagination } from "swiper/modules";
 import "swiper/css";
@@ -12,12 +13,10 @@ import {
   Building2,
   CalendarDays,
   Camera,
-  ChevronDown,
   FileCheck2,
   Heart,
   HeartHandshake,
   Landmark,
-  MapPin,
   Quote,
   ReceiptText,
   ShieldCheck,
@@ -29,7 +28,6 @@ import { services } from "../data/services";
 import { geoRegions, rolloutPhases } from "../data/geoExpansion";
 import {
   campaigns,
-  faqs,
   featuredInitiatives,
   galleryItems,
   impactFacts,
@@ -38,11 +36,10 @@ import {
 } from "../data/site";
 import { Action, InlineNotice, Ornament, SampleBadge, SectionHeading } from "../components/ui";
 import { Reveal } from "../components/Reveal";
-import { BrandSeal } from "../components/Brand";
 import ServiceIcon from "../components/ServiceIcon";
 import CampaignCard from "../components/CampaignCard";
 import CharterExplorer from "../components/CharterExplorer";
-import { seoCopy, useSeo } from "../lib/useSeo";
+import HeroCarousel from "../components/HeroCarousel";
 
 const helpCards = [
   {
@@ -81,136 +78,14 @@ const helpCards = [
 ];
 
 export default function Home() {
-  useSeo({
-    ...seoCopy.home,
-    faqs: faqs.slice(0, 4),
-  });
-  const { t, pick, lang } = useLang();
-  const heroRef = useRef(null);
+  const { t, pick } = useLang();
   const swiperRef = useRef(null);
-
-  useEffect(() => {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) return undefined;
-    const context = gsap.context(() => {
-      gsap.from("[data-hero-reveal]", {
-        opacity: 0,
-        y: 26,
-        duration: 0.95,
-        stagger: 0.1,
-        ease: "power3.out",
-        delay: 0.12,
-      });
-      gsap.from("[data-hero-media]", {
-        opacity: 0,
-        scale: 1.035,
-        duration: 1.35,
-        ease: "power2.out",
-      });
-    }, heroRef);
-    return () => context.revert();
-  }, []);
-
-  const heroH1 = lang === "hi" ? "मानव सेवा ही हमारा सबसे बड़ा धर्म है।" : "Serving Humanity Is Our Greatest Duty.";
-  const heroAlt = lang === "hi" ? "Serving Humanity Is Our Greatest Duty." : "मानव सेवा ही हमारा सबसे बड़ा धर्म है।";
 
   return (
     <>
-      <section ref={heroRef} className="relative isolate overflow-hidden bg-navy-deep">
-        <img
-          data-hero-media
-          src="/assets/images/hero/hero-main.jpg"
-          alt="Illustrative photograph of Indian volunteers supporting a family with respect and warmth"
-          className="absolute inset-0 h-full w-full object-cover object-center opacity-[0.62]"
-          fetchPriority="high"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-navy-deep via-navy-deep/92 to-navy/30" aria-hidden="true" />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/80 via-transparent to-navy-deep/25" aria-hidden="true" />
-        <div className="grain pointer-events-none absolute inset-0 opacity-10" aria-hidden="true" />
+      <HeroCarousel />
 
-        <div className="container-page relative z-10 pb-24 pt-14 sm:pt-16 lg:pb-28 lg:pt-20">
-          <div className="grid min-h-[540px] items-center gap-12 lg:grid-cols-[1fr_330px] xl:grid-cols-[1fr_380px]">
-            <div className="max-w-[770px]">
-              <div data-hero-reveal className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 border border-ivory/20 bg-navy-deep/35 px-3 py-2">
-                <span className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
-                  <span className="text-[8px] font-bold uppercase tracking-[0.1em] text-gold-soft sm:text-[9px] sm:tracking-[0.16em]">{t("trustType")}</span>
-                </span>
-                <span className="hidden h-3 w-px bg-ivory/20 sm:block" aria-hidden="true" />
-                <span className="text-[8px] font-bold uppercase tracking-[0.1em] text-ivory/55 sm:text-[9px] sm:tracking-[0.14em]">{t("est")}</span>
-              </div>
-
-              <p data-hero-reveal className="mt-7 flex items-center gap-3 font-hi text-[13px] tracking-wide text-gold-soft">
-                <span className="h-px w-8 bg-gold/60" aria-hidden="true" />
-                ॥ सेवा परमो धर्मः ॥
-              </p>
-
-              <h1 data-hero-reveal className="mt-4 text-balance text-ivory">
-                <span className={`block font-display leading-[1.06] tracking-[-0.025em] ${lang === "hi" ? "text-[2.6rem] sm:text-[3.4rem] lg:text-[4.2rem]" : "text-[2.8rem] sm:text-[3.8rem] lg:text-[4.65rem]"}`}>
-                  {heroH1}
-                </span>
-                <span className={`mt-4 block ${lang === "hi" ? "font-display text-base sm:text-lg" : "font-hi text-lg sm:text-xl"} font-normal leading-7 text-gold-soft/90`}>
-                  {heroAlt}
-                </span>
-              </h1>
-
-              <p data-hero-reveal data-aeo-summary className="mt-6 max-w-xl text-[0.94rem] leading-7 text-ivory/70">
-                {pick({
-                  en: "Maa Shiva Sewa Sansthan Trust is committed to bringing hope, dignity and support to people in need through meaningful social initiatives across India.",
-                  hi: "माँ शिवा सेवा संस्थान ट्रस्ट सम्पूर्ण भारत में सार्थक सामाजिक पहलों के माध्यम से जरूरतमंद लोगों तक आशा, गरिमा और सहयोग पहुँचाने के लिए प्रतिबद्ध है।",
-                })}
-              </p>
-
-              <div data-hero-reveal className="mt-8 flex flex-wrap gap-3">
-                <Action to="/our-work" variant="gold">
-                  {t("exploreOurWork")}
-                </Action>
-                <Action to="/donate" variant="light">
-                  {t("supportMission")}
-                </Action>
-              </div>
-
-              <div data-hero-reveal className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-ivory/15 pt-5 text-[10px] font-medium text-ivory/55">
-                <span className="inline-flex items-center gap-2">
-                  <ShieldCheck size={13} className="text-gold" aria-hidden="true" /> {t("trustType")}
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <Landmark size={13} className="text-gold" aria-hidden="true" /> {t("est")}
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <MapPin size={13} className="text-gold" aria-hidden="true" /> {t("countryScope")}
-                </span>
-              </div>
-            </div>
-
-            <div data-hero-reveal className="relative hidden flex-col items-center lg:flex">
-              <div className="relative w-full max-w-[318px]">
-                <div className="animate-seal absolute -inset-3 rounded-full border border-dashed border-gold/40" aria-hidden="true" />
-                <div className="absolute -inset-7 rounded-full border border-gold/15" aria-hidden="true" />
-                <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-full border border-gold/55 bg-ivory p-5 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.6)]">
-                  <BrandSeal className="h-full w-full" />
-                </div>
-              </div>
-              <div className="relative z-10 -mt-1 w-full max-w-[270px] border border-gold/45 bg-navy-deep px-5 py-3 text-center">
-                <p className="text-[8px] font-bold uppercase tracking-[0.18em] text-ivory/55">{pick({ en: "Established 2026", hi: "स्थापना वर्ष 2026" })}</p>
-                <p className="mt-1 font-display text-[12px] tracking-[0.18em] text-gold-soft">{pick({ en: "AYODHYA · INDIA", hi: "अयोध्या · भारत" })}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <a
-          href="#introduction"
-          className="absolute bottom-6 left-6 z-10 hidden items-center gap-2 text-[8px] font-bold uppercase tracking-[0.2em] text-ivory/45 transition hover:text-gold lg:flex"
-        >
-          <span className="flex h-7 w-7 items-center justify-center rounded-full border border-ivory/20">
-            <ChevronDown size={13} aria-hidden="true" />
-          </span>
-          {pick({ en: "Explore", hi: "और देखें" })}
-        </a>
-      </section>
-
-      <div className="container-page relative z-20 -mt-10">
+      <div className="container-page relative z-20 -mt-5">
         <Reveal>
           <dl className="grid grid-cols-2 divide-line border border-line bg-white shadow-[0_22px_50px_-34px_rgba(11,29,77,0.38)] sm:grid-cols-4 sm:divide-x">
             {impactFacts.map((fact) => (
@@ -364,7 +239,7 @@ export default function Home() {
               <Reveal key={service.slug} delay={index * 0.04} className={index === 0 ? "md:col-span-2" : ""}>
                 <article className={`group relative flex h-full flex-col overflow-hidden border border-line bg-white transition duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_24px_55px_-42px_rgba(11,29,77,0.55)] ${index === 0 ? "md:flex-row" : ""}`}>
                   <Link
-                    to={`/our-work/${service.slug}`}
+                    href={`/our-work/${service.slug}`}
                     className={`relative block overflow-hidden bg-navy/5 ${index === 0 ? "md:w-[47%] md:shrink-0" : ""}`}
                     aria-label={pick(service.title)}
                   >
@@ -387,13 +262,13 @@ export default function Home() {
                       <span className="normal-case tracking-normal text-muted">{pick({ en: "Service area", hi: "सेवा क्षेत्र" })}</span>
                     </div>
                     <h3 className="mt-3 font-display text-[1.5rem] leading-[1.15] text-navy">
-                      <Link to={`/our-work/${service.slug}`} className="transition hover:text-maroon">
+                      <Link href={`/our-work/${service.slug}`} className="transition hover:text-maroon">
                         {pick(service.title)}
                       </Link>
                     </h3>
                     <p className="mt-2.5 line-clamp-3 text-[0.81rem] leading-6 text-muted">{pick(service.short)}</p>
                     <div className="mt-auto flex items-center justify-between gap-3 pt-5">
-                      <Link to={`/our-work/${service.slug}`} className="link-arrow">
+                      <Link href={`/our-work/${service.slug}`} className="link-arrow">
                         {t("learnMore")} <ArrowRight size={13} aria-hidden="true" />
                       </Link>
                       <span className="flex h-7 w-7 items-center justify-center border border-line text-gold-dark transition group-hover:border-gold group-hover:bg-gold group-hover:text-navy">
@@ -406,7 +281,7 @@ export default function Home() {
             ))}
             <Reveal delay={0.2}>
               <Link
-                to="/our-work"
+                href="/our-work"
                 className="group relative flex h-full min-h-[260px] flex-col justify-between overflow-hidden border border-navy bg-navy p-6 text-ivory transition hover:bg-navy-soft"
               >
                 <div className="grain absolute inset-0 opacity-10" aria-hidden="true" />
@@ -479,7 +354,7 @@ export default function Home() {
             {featuredInitiatives.slice(1).map((item, index) => (
               <Reveal key={item.title.en} delay={index * 0.05}>
                 <Link
-                  to={`/our-work/${item.slug}`}
+                  href={`/our-work/${item.slug}`}
                   className="group flex h-full flex-col overflow-hidden border border-line bg-white transition duration-300 hover:-translate-y-1 hover:border-gold/60"
                 >
                   <div className="relative overflow-hidden">
@@ -514,7 +389,7 @@ export default function Home() {
                   <p className="mt-3 text-[0.8rem] leading-6 text-ivory/60">
                     {pick({ en: "In every initiative, the guiding question is simple: does this preserve the dignity of the person we are serving?", hi: "हर पहल में मार्गदर्शक प्रश्न सरल है: क्या यह उस व्यक्ति की गरिमा की रक्षा करता है जिसकी हम सेवा कर रहे हैं?" })}
                   </p>
-                  <Link to="/about" className="mt-5 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.14em] text-gold transition hover:text-ivory">
+                  <Link href="/about" className="mt-5 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.14em] text-gold transition hover:text-ivory">
                     {t("readMore")} <ArrowRight size={13} aria-hidden="true" />
                   </Link>
                 </div>
@@ -636,7 +511,7 @@ export default function Home() {
                       <h3 className={`font-display text-[1.8rem] leading-tight ${light ? "text-ivory" : "text-navy"}`}>{pick(card.title)}</h3>
                       <p className={`mt-3 text-[0.82rem] leading-6 ${light ? "text-ivory/65" : "text-navy/70"}`}>{pick(card.text)}</p>
                       <Link
-                        to={card.to}
+                        href={card.to}
                         className={`mt-6 inline-flex items-center gap-2 border-b pb-1 text-[10px] font-bold uppercase tracking-[0.13em] transition group-hover:gap-3 ${
                           light ? "border-gold/50 text-gold-soft" : "border-navy/40 text-navy"
                         }`}
@@ -725,7 +600,7 @@ export default function Home() {
               return (
                 <Reveal key={item.id} delay={index * 0.04} className={sizing}>
                   <Link
-                    to="/gallery"
+                    href="/gallery"
                     className={`group relative block h-full overflow-hidden border border-line bg-navy ${
                       index === 0 ? "min-h-[340px] md:min-h-[520px]" : "min-h-[200px] md:min-h-[240px]"
                     }`}
@@ -805,7 +680,7 @@ export default function Home() {
             {geoRegions.slice(0, 4).map((region) => (
               <Link
                 key={region.slug}
-                to={`/locations/${region.slug}`}
+                href={`/locations/${region.slug}`}
                 className="group flex items-center justify-between border border-line bg-white p-4 transition hover:border-gold"
               >
                 <div>

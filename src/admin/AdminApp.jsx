@@ -1,5 +1,7 @@
+"use client";
+
 import React, { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
@@ -704,7 +706,7 @@ function ContentEditorModule({ language, pages, setPages }) {
                 {saved ? <div className="border border-emerald-700/25 bg-emerald-50 px-3 py-2 text-[10px] text-emerald-800">Saved to this demonstration session. No server or database write occurred.</div> : null}
               </div>
               <div className="flex items-center justify-between gap-3 border-t border-line px-5 py-3">
-                <Link to={selected.route} className="inline-flex items-center gap-1 text-[9px] font-semibold text-slate-500 hover:text-navy">View page <ArrowUpRight size={11} /></Link>
+                <Link href={selected.route} className="inline-flex items-center gap-1 text-[9px] font-semibold text-slate-500 hover:text-navy">View page <ArrowUpRight size={11} /></Link>
                 <AdminButton variant="gold" type="submit" icon={Check}>Save content</AdminButton>
               </div>
             </form>
@@ -1262,7 +1264,7 @@ export default function AdminApp() {
             ))}
           </nav>
           <div className="border-t border-ivory/12 p-3">
-            <Link to="/" className="flex items-center justify-between border border-ivory/15 px-2.5 py-2 text-[9px] text-ivory/60 transition hover:border-gold/40 hover:text-gold"><span className="flex items-center gap-1.5"><ArrowLeft size={11} /> Back to website</span><ExternalLink size={11} /></Link>
+            <Link href="/" className="flex items-center justify-between border border-ivory/15 px-2.5 py-2 text-[9px] text-ivory/60 transition hover:border-gold/40 hover:text-gold"><span className="flex items-center gap-1.5"><ArrowLeft size={11} /> Back to website</span><ExternalLink size={11} /></Link>
             <div className="mt-3 flex items-center gap-2">
               <span className="flex h-7 w-7 items-center justify-center rounded-full border border-gold/30 text-gold"><LogIn size={12} /></span>
               <div className="flex-1"><p className="text-[9px] font-semibold text-ivory/80">Demo administrator</p><p className="text-[7px] text-ivory/35">No authentication</p></div>
@@ -1278,7 +1280,7 @@ export default function AdminApp() {
             </div>
             <div className="flex items-center gap-2">
               <span className="hidden border border-amber-700/20 bg-amber-50 px-2 py-1 text-[8px] font-bold uppercase tracking-[0.08em] text-amber-800 sm:inline">Demonstration mode</span>
-              <Link to="/" className="inline-flex items-center gap-1 text-[9px] font-semibold text-navy hover:text-maroon">View website <ArrowUpRight size={11} /></Link>
+              <Link href="/" className="inline-flex items-center gap-1 text-[9px] font-semibold text-navy hover:text-maroon">View website <ArrowUpRight size={11} /></Link>
             </div>
           </header>
 

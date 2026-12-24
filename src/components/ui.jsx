@@ -1,5 +1,7 @@
+"use client";
+
 import React, { useId, useState } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
@@ -42,7 +44,7 @@ export function Action({
   );
   if (to) {
     return (
-      <Link to={to} className={classes} {...props}>
+      <Link href={to} className={classes} {...props}>
         {content}
       </Link>
     );
@@ -142,7 +144,7 @@ export function PageHero({
       <div className="container-page relative z-10 flex min-h-[420px] flex-col justify-end pb-12 pt-32 lg:min-h-[470px] lg:pb-16">
         {breadcrumb ? (
           <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.15em] text-ivory/60">
-            <Link to="/" className="transition hover:text-gold">
+            <Link href="/" className="transition hover:text-gold">
               {t("home")}
             </Link>
             <span aria-hidden="true">/</span>
